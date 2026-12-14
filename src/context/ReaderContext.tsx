@@ -137,7 +137,28 @@ export const ReaderProvider: React.FC<{ children: React.ReactNode }> = ({ childr
   const [settings, setSettings] = useState<ReaderSettings>(() => {
     try {
       const saved = localStorage.getItem('morningstar-settings');
-      return saved ? { ...DEFAULT_SETTINGS, ...JSON.parse(saved) } : DEFAULT_SETTINGS;
+      if (!saved) return DEFAULT_SETTINGS;
+      const parsed = JSON.parse(saved);
+      const merged: ReaderSettings & { settingsVersion?: number } = {
+        ...DEFAULT_SETTINGS,
+        ...parsed,
+      };
+      const isValidPov = merged.manuscriptPov && merged.manuscriptPov in MANUSCRIPTS;
+      if (!isValidPov || (parsed.settingsVersion ?? 0) < 2) {
+        merged.manuscriptPov = DEFAULT_MANUSCRIPT_POV;
+        localStorage.setItem(
+          'morningstar-settings',
+          JSON.stringify({ ...merged, settingsVersion: 2 })
+        );
+      }
+      return {
+        theme: merged.theme,
+        manuscriptPov: merged.manuscriptPov,
+        fontSize: merged.fontSize,
+        lineSpacing: merged.lineSpacing,
+        contentWidth: merged.contentWidth,
+        textAlign: merged.textAlign,
+      };
     } catch {
       return DEFAULT_SETTINGS;
     }
@@ -197,7 +218,10 @@ export const ReaderProvider: React.FC<{ children: React.ReactNode }> = ({ childr
       }
 
       const next = { ...prev, [key]: value };
-      localStorage.setItem('morningstar-settings', JSON.stringify(next));
+      localStorage.setItem(
+        'morningstar-settings',
+        JSON.stringify({ ...next, settingsVersion: 2 })
+      );
       return next;
     });
   };

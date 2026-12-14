@@ -1,16 +1,22 @@
+import v5DocumentVoice from '../data/document-voice-v5.json';
+import v5InlineItalics from '../data/inline-italics-v5.json';
 import firstPersonDocumentVoice from '../data/document-voice-first-person.json';
 import type { ManuscriptPov } from '../data/manuscripts';
 
 type DocumentVoiceEntry = true | string[];
-type FirstPersonDocumentVoice = Record<string, Record<string, DocumentVoiceEntry>>;
+type DocumentVoiceMap = Record<string, Record<string, DocumentVoiceEntry>>;
+type InlineItalicsMap = Record<string, Record<string, Array<[number, number]>>>;
 
 export interface DocumentVoiceSegment {
   text: string;
   isDocumentVoice: boolean;
+  isItalic?: boolean;
 }
 
+const V5_DOCUMENT_VOICE = v5DocumentVoice as DocumentVoiceMap;
+const V5_INLINE_ITALICS = v5InlineItalics as unknown as InlineItalicsMap;
 const FIRST_PERSON_DOCUMENT_VOICE =
-  firstPersonDocumentVoice as FirstPersonDocumentVoice;
+  firstPersonDocumentVoice as DocumentVoiceMap;
 
 const THIRD_PERSON_DOCUMENT_VOICE_PARAGRAPHS: Record<number, number[]> = {
   4: [214],
@@ -43,6 +49,10 @@ const getDocumentVoiceEntry = (
   chapterId: number,
   index: number
 ): DocumentVoiceEntry | undefined => {
+  if (pov === 'v5-first-person') {
+    return V5_DOCUMENT_VOICE[String(chapterId)]?.[String(index)];
+  }
+
   if (pov === 'first-person') {
     return FIRST_PERSON_DOCUMENT_VOICE[String(chapterId)]?.[String(index)];
   }
@@ -50,6 +60,47 @@ const getDocumentVoiceEntry = (
   return THIRD_PERSON_DOCUMENT_VOICE_PARAGRAPHS[chapterId]?.includes(index)
     ? true
     : undefined;
+};
+
+const splitInlineItalics = (
+  paragraph: string,
+  ranges: Array<[number, number]> | undefined
+): DocumentVoiceSegment[] => {
+  if (!ranges || ranges.length === 0) {
+    return [{ text: paragraph, isDocumentVoice: false }];
+  }
+
+  const segments: DocumentVoiceSegment[] = [];
+  let cursor = 0;
+
+  for (const [start, end] of ranges) {
+    if (start < cursor || end <= start || end > paragraph.length) {
+      return [{ text: paragraph, isDocumentVoice: false }];
+    }
+
+    if (start > cursor) {
+      segments.push({
+        text: paragraph.slice(cursor, start),
+        isDocumentVoice: false
+      });
+    }
+
+    segments.push({
+      text: paragraph.slice(start, end),
+      isDocumentVoice: false,
+      isItalic: true
+    });
+    cursor = end;
+  }
+
+  if (cursor < paragraph.length) {
+    segments.push({
+      text: paragraph.slice(cursor),
+      isDocumentVoice: false
+    });
+  }
+
+  return segments;
 };
 
 export const getDocumentVoiceSegments = (
@@ -65,6 +116,10 @@ export const getDocumentVoiceSegments = (
   }
 
   if (!entry) {
+    if (pov === 'v5-first-person') {
+      const italicRanges = V5_INLINE_ITALICS[String(chapterId)]?.[String(index)];
+      return splitInlineItalics(paragraph, italicRanges);
+    }
     return [{ text: paragraph, isDocumentVoice: false }];
   }
 

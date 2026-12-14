@@ -247,6 +247,8 @@ export const ProseViewer: React.FC = () => {
                     <span key={segmentIndex} className="document-voice-span">
                       {segment.text}
                     </span>
+                  ) : segment.isItalic ? (
+                    <em key={segmentIndex}>{segment.text}</em>
                   ) : (
                     segment.text
                   )

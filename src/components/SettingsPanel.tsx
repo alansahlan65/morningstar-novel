@@ -53,24 +53,25 @@ export const SettingsPanel: React.FC<{ isFullWidth?: boolean }> = ({ isFullWidth
         width: '100%'
       }}>
 
-      {/* Manuscript POV Selection */}
+      {/* Manuscript Version Selection */}
       <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
         <span style={{ display: 'flex', alignItems: 'center', gap: '0.35rem', fontSize: '0.75rem', fontWeight: 600, textTransform: 'uppercase', color: 'var(--reader-muted-color)', letterSpacing: '0.05rem' }}>
-          <BookOpen className="w-3.5 h-3.5" /> Manuscript POV
+          <BookOpen className="w-3.5 h-3.5" /> Manuscript Version
         </span>
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.5rem' }}>
-          {MANUSCRIPT_OPTIONS.map((option) => (
+          {MANUSCRIPT_OPTIONS.map((option, optionIdx) => (
             <button
               key={option.value}
               onClick={() => updateSetting('manuscriptPov', option.value)}
               className="btn-transition"
               aria-pressed={settings.manuscriptPov === option.value}
               style={{
+                gridColumn: optionIdx === 0 ? '1 / -1' : undefined,
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
-                minHeight: '44px',
-                padding: '0.55rem 0.5rem',
+                minHeight: '42px',
+                padding: '0.5rem 0.6rem',
                 border: '1px solid',
                 borderColor: settings.manuscriptPov === option.value ? 'var(--color-crimson)' : 'var(--reader-border-color)',
                 backgroundColor: settings.manuscriptPov === option.value ? 'var(--color-crimson-dim)' : 'transparent',

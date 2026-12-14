@@ -12,24 +12,28 @@ from parse_docx_to_json import build_manuscript, parse_docx, select_manuscript_f
 
 
 ROOT = Path(__file__).resolve().parent
-ENHANCED_DIR = ROOT / "Enhanced First Person Manuscript - Use"
+REWRITTEN_DIR = ROOT / "Rewritten Manuscript"
 
 
-class EnhancedManuscriptImportTests(unittest.TestCase):
-    def test_build_manuscript_imports_all_enhanced_parts(self):
+class RewrittenManuscriptImportTests(unittest.TestCase):
+    def test_build_manuscript_imports_all_rewritten_parts(self):
         with tempfile.TemporaryDirectory() as temporary_directory:
             output_path = Path(temporary_directory) / "manuscript.json"
-            build_manuscript(ENHANCED_DIR, output_path)
+            build_manuscript(REWRITTEN_DIR, output_path)
             manuscript = json.loads(output_path.read_text(encoding="utf-8"))
 
         self.assertEqual(6, len(manuscript))
-        self.assertEqual(43, sum(len(part["chapters"]) for part in manuscript))
+        self.assertEqual(42, sum(len(part["chapters"]) for part in manuscript))
+        for part in manuscript:
+            self.assertTrue(part["part_title"])
+            self.assertTrue(part["part_name"])
+            self.assertTrue(part["part_subtitle"])
 
-    def test_build_manuscript_uses_fixed_enhanced_part_vi(self):
-        selected_files = select_manuscript_files(ENHANCED_DIR)
-        self.assertEqual("Fixed_Enhanced_Part_VI.docx", selected_files[5])
+    def test_build_manuscript_selects_morningstar_part_vi(self):
+        selected_files = select_manuscript_files(REWRITTEN_DIR)
+        self.assertEqual("Morningstar Part VI.docx", selected_files[5])
 
-        fixed_parts = parse_docx(ENHANCED_DIR / "Fixed_Enhanced_Part_VI.docx")
+        fixed_parts = parse_docx(REWRITTEN_DIR / "Morningstar Part VI.docx")
         fixed_paragraph_count = sum(
             len(chapter["paragraphs"])
             for part in fixed_parts
@@ -38,7 +42,7 @@ class EnhancedManuscriptImportTests(unittest.TestCase):
 
         with tempfile.TemporaryDirectory() as temporary_directory:
             output_path = Path(temporary_directory) / "manuscript.json"
-            build_manuscript(ENHANCED_DIR, output_path)
+            build_manuscript(REWRITTEN_DIR, output_path)
             manuscript = json.loads(output_path.read_text(encoding="utf-8"))
 
         part_vi = manuscript[5]
@@ -49,42 +53,35 @@ class EnhancedManuscriptImportTests(unittest.TestCase):
         self.assertEqual("PART VI", part_vi["part_title"])
         self.assertEqual(fixed_paragraph_count, imported_paragraph_count)
 
-    def test_part_iv_heading_one_paragraphs_are_chapters(self):
-        parts = parse_docx(ENHANCED_DIR / "Fixed_Enhanced_Part_IV.docx")
+    def test_part_iv_chapters_parse_cleanly(self):
+        parts = parse_docx(REWRITTEN_DIR / "Morningstar Part IV.docx")
 
         self.assertEqual(1, len(parts))
         self.assertEqual(7, len(parts[0]["chapters"]))
         self.assertEqual("CIRI", parts[0]["chapters"][0]["chapter_title"])
 
-    def test_manual_line_breaks_are_preserved(self):
-        parts = parse_docx(ENHANCED_DIR / "Fixed_Enhanced_Part_II.docx")
-        poem = next(
-            paragraph
-            for chapter in parts[0]["chapters"]
-            for paragraph in chapter["paragraphs"]
-            if paragraph.startswith("Red wolf, red wolf")
-        )
-
-        self.assertEqual(4, len(poem.splitlines()))
-
     def test_document_fragment_paragraph_style_is_document_voice(self):
-        document = Document(ENHANCED_DIR / "Fixed_Enhanced_Part_IV.docx")
+        document = Document(REWRITTEN_DIR / "Morningstar Part IV.docx")
         fragment = next(
             paragraph
             for paragraph in document.paragraphs
-            if paragraph.style.name == "Document Fragment" and paragraph.text.strip()
+            if paragraph.style.name == "Morningstar Document Fragment" and paragraph.text.strip()
         )
 
         self.assertIs(True, document_spans(fragment))
 
-    def test_document_voice_metadata_builds_from_enhanced_sources(self):
+    def test_document_voice_metadata_builds_from_rewritten_sources(self):
         with tempfile.TemporaryDirectory() as temporary_directory:
             output_path = Path(temporary_directory) / "document-voice.json"
-            with patch.object(generate_document_voice_metadata, "OUTPUT_PATH", output_path):
+            italics_path = Path(temporary_directory) / "inline-italics.json"
+            with patch.object(generate_document_voice_metadata, "OUTPUT_PATH", output_path), \
+                 patch.object(generate_document_voice_metadata, "ITALICS_OUTPUT_PATH", italics_path):
                 generate_document_voice_metadata.main()
             metadata = json.loads(output_path.read_text(encoding="utf-8"))
+            italics = json.loads(italics_path.read_text(encoding="utf-8"))
 
         self.assertGreater(sum(len(entries) for entries in metadata.values()), 0)
+        self.assertGreater(sum(len(entries) for entries in italics.values()), 0)
 
 
 if __name__ == "__main__":

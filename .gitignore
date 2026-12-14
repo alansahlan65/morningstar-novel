@@ -17,6 +17,11 @@ dist-ssr
 
 # Source manuscript/reference files are local-only; the app uses manuscript.json.
 Novel Document Source/
+Rewritten Manuscript/Fixed/
+Rewritten Manuscript/_work/
+Rewritten Manuscript/_tools/
+__pycache__/
+*.pyc
 
 # Temporary generated manuscript scratch file.
 src/data/manuscript_temp.json

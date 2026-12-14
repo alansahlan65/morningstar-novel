@@ -9,8 +9,8 @@
         "School of the Wolf",
         "House Morningstar"
       ],
-      "description": "A 23-year-old Witcher of the School of the Wolf. Unlike standard witchers, Jack is a fertile over-mutated anomaly who possesses crimson eyes, peak reflexes, and the capacity for deep human emotion. He was trained in absolute secrecy at Kaer Morhen by Vesemir and Geralt to protect him from external interest.",
-      "details": "Jack's crimson eyes are the physical indicator of an ancient, dormant draconic bloodline sealed within him. He travels with a heavy, barbed-star amulet left by his mother, and his faithful horse, Buck. His combat style is efficient, acrobat-oriented, and highly strategic, reflecting his INTJ mastermind personality.",
+      "description": "A 23-year-old Witcher of the School of the Wolf. Raised in secrecy at Kaer Morhen by Vesemir and Geralt, Jack carries crimson slit-pupil eyes, peak reflexes, and a guarded human warmth.",
+      "details": "Jack wears a visible silver Wolf School medallion outside his gambeson and a hidden black five-point barbed-star amulet bare against his sternum. He rides with his stubborn bay gelding, Buck, fighting as a pragmatic, observant tactician who distrusts grand titles.",
       "revealChapter": 1,
       "spoilerLevel": "open"
     },
@@ -30,13 +30,13 @@
     {
       "id": "mara",
       "name": "Mara Veyr",
-      "title": "Field Alchemist",
+      "title": "Devenford Town Healer",
       "type": "Character",
       "factions": [
-        "Black Ink (Affiliated)"
+        "Devenford"
       ],
-      "description": "A compassionate medic and alchemist working near Black Ink's field camps. She provides early warmth and medical support to Jack, though her records are used by Black Ink.",
-      "details": "Mara represents the tragedy of administrative involvement. Her care is genuine, but her professional reports accidentally feed Sorel Veyrane's tracking data.",
+      "description": "A brisk, unsentimental Devenford healer whose clinical competence hides aching exhaustion and quiet courage.",
+      "details": "Mara stitches Jack up and becomes his first earned human anchor on the Path before Sorel Veyrane's clerks seize her clinic notes, forcing her to relocate and rebuild on honest terms.",
       "revealChapter": 2,
       "spoilerLevel": "open"
     },
@@ -68,15 +68,15 @@
     },
     {
       "id": "rian",
-      "name": "Rian",
-      "title": "Black Ink clerk",
+      "name": "Rian Wedeck",
+      "title": "Former Devenford Scrivener",
       "type": "Character",
       "factions": [
-        "Black Ink"
+        "Black Ink (Defector)"
       ],
-      "description": "A bureaucratic witness inside the machinery that classifies Jack.",
-      "details": "Rian's fear and paperwork make Black Ink feel humanly plausible. He shows how ordinary clerks can become instruments of violence by trying to keep the columns neat.",
-      "revealChapter": 5,
+      "description": "A nervous, ink-stained junior clerk in a worn brown coat who hides unedited war-widow drafts under his floorboards.",
+      "details": "Rian's small, stubborn courage proves that administrative tyranny can be broken from inside its own paper trail.",
+      "revealChapter": 2,
       "spoilerLevel": "open"
     },
     {
@@ -102,8 +102,8 @@
         "Lodge of Sorceresses",
         "Kovir Council"
       ],
-      "description": "A legendary and compassionate sorceress who lives with Geralt at Corvo Bianco. She advises the Kovir council and acts as a key researcher in unraveling the magical containment seals bound to Jack.",
-      "details": "Triss helps identify the bureaucratic anti-mage courier networks. Her deep care for Geralt's family translates into unconditional support for Jack, researching Kovir records to trace Black Ink's operations.",
+      "description": "A legendary and compassionate sorceress who lives with Geralt at Corvo Bianco, serving as Ciri's fiercely protective big sister and a key investigator of Black Ink's courier nets.",
+      "details": "Triss combines Kovir-honed administrative sharpness with stubborn practical kindness, treating Jack as family rather than a specimen.",
       "revealChapter": 6,
       "spoilerLevel": "open"
     },
@@ -214,13 +214,13 @@
     {
       "id": "asha",
       "name": "Asha of the Faithel",
-      "title": "Helena's Handmaid-Guard",
+      "title": "Faithel Custodian",
       "type": "Character",
       "factions": [
         "The Faithel"
       ],
-      "description": "A survivor and initiate of the ancient order of the Faithel. She was Helena Morningstar's protector and fled with key artifacts when the order collapsed.",
-      "details": "Asha spent years hiding from Sorel's agents. When she meets Jack in Novigrad, she tests his restraint and reveals the old lyrics that map the path to Zerrikania's star-temple.",
+      "description": "A scarred custodian of the Faithel bearing branching pale burn scars from collar to jaw and an ash-white streak in her black hair.",
+      "details": "Helena Morningstar's former protector and comrade who carried infant Jack from the burned border house twenty-three years ago and speaks Northern with a spare, deliberate second-tongue cadence.",
       "revealChapter": 16,
       "spoilerLevel": "open"
     },
@@ -265,29 +265,82 @@
     },
     {
       "id": "jacob_helena",
-      "name": "Jacob & Helena Morningstar",
+      "name": "Jacob var Moorlen & Helena Morningstar",
       "title": "Jack's Parents",
       "type": "Character",
       "factions": [
         "House Morningstar",
         "The Faithel"
       ],
-      "description": "Jack's biological parents. Jacob was a Nilfgaardian soldier who died defending his family. Helena was a member of the Faithel and the last keeper of the draconic seal before Jack.",
-      "details": "Helena left Jack her barbed-star amulet containing the dragon's compact. Jacob's letters, uncovered in Velen, show a practical soldier who chose family loyalty over the Empire's banners.",
-      "revealChapter": 24,
+      "description": "Jack's biological parents: Jacob var Moorlen, a Nilfgaardian shield-man who carried a plain thumb-notched short sword, and Helena Morningstar, a Faithel keeper of the eastern seal.",
+      "details": "Twenty-three years before the novel begins, Jacob died holding the outer stair while Helena sealed the first breach with her life, leaving Jack her barbed-star amulet, daylight clasp, pale blue hair ribbon, and a crooked defiant lullaby.",
+      "revealChapter": 16,
       "spoilerLevel": "open"
     },
     {
       "id": "zerrikanterment",
       "name": "Zerrikanterment",
-      "title": "The Golden Last Warden",
+      "title": "Ancient Golden Founder",
       "type": "Character",
       "factions": [
         "Dragons"
       ],
-      "description": "A hidden golden dragon who acted as the Last Warden of the eastern seals. In a desperate final act, he compressed a failing seal into the infant Jack to prevent Vharakthul's release.",
-      "details": "Unlike traditional monsters, Zerrikanterment possesses ancient memory and a cold concern for balance, sacrificing his own form to seed the seal inside Jack's bloodline.",
-      "revealChapter": 24,
+      "description": "The primordial golden dragon of Zerrikanian myth who centuries ago forged the original eastern containment against Vharakthul and scorched the borderlands into the Korath Desert.",
+      "details": "Ancient founder of the watch whose distant mantle passed down to Villentretenmerth.",
+      "revealChapter": 16,
+      "spoilerLevel": "open"
+    },
+    {
+      "id": "villentretenmerth",
+      "name": "Villentretenmerth (Borch Three Jackdaws)",
+      "title": "The Last Warden",
+      "type": "Character",
+      "factions": [
+        "Dragons"
+      ],
+      "description": "The living shapeshifting golden dragon who inherited Zerrikanterment's watch over the eastern seal.",
+      "details": "Twenty-three years ago during the raid on Jacob and Helena's border house, Villentretenmerth compressed the fracturing anchor-capacity into infant Jack, spending nearly all his strength and retreating into gravely weakened eastern exile.",
+      "revealChapter": 16,
+      "spoilerLevel": "open"
+    },
+    {
+      "id": "vesemir",
+      "name": "Vesemir",
+      "title": "Old Master of Kaer Morhen",
+      "type": "Character",
+      "factions": [
+        "School of the Wolf"
+      ],
+      "description": "The departed master of the Wolf School who pulled nameless infant Jack from a ruin north of the Pontar and raised him in secrecy.",
+      "details": "Vesemir kept young Jack at an upper Blue Mountains watch-cabin whenever sorceresses or Ciri stayed at Kaer Morhen, delivering fierce paternal love disguised as chores, onion broth, and oiled leather.",
+      "revealChapter": 1,
+      "spoilerLevel": "open"
+    },
+    {
+      "id": "malva",
+      "name": "Malva",
+      "title": "Housekeeper of Corvo Bianco",
+      "type": "Character",
+      "factions": [
+        "Corvo Bianco"
+      ],
+      "description": "The fiercely practical housekeeper of Geralt and Triss's Toussaint vineyard who chalks 'Guest: Jack' onto the pantry slate.",
+      "details": "Armed with fresh bread, blunt scolding, and buckets of wash-water for imperial bailiffs, Malva embodies the stubborn domestic decency at the heart of the novel.",
+      "revealChapter": 6,
+      "spoilerLevel": "open"
+    },
+    {
+      "id": "mother_varda",
+      "name": "Mother Varda",
+      "title": "Elder of Maintenance",
+      "type": "Character",
+      "factions": [
+        "The Faithel",
+        "Zerrikania"
+      ],
+      "description": "A sharp-tongued Zerrikanian elder who treats clogged cistern drains and apocalyptic threats with identical flinty pragmatism.",
+      "details": "Mother Varda measures travelers by small ordinary memories rather than grand titles and keeps the Sanctuary running through war and recovery alike.",
+      "revealChapter": 33,
       "spoilerLevel": "open"
     },
     {
@@ -358,15 +411,15 @@
     },
     {
       "id": "saesenthessis",
-      "name": "Saesenthessis",
-      "title": "Dragon in human shape",
+      "name": "Saesenthessis (Saskia)",
+      "title": "Daughter of Villentretenmerth",
       "type": "Character",
       "factions": [
         "Dragons"
       ],
-      "description": "A dragon whose recognition of the eastern crisis gives Part VI its ancient, nonhuman scale.",
-      "details": "Saesenthessis helps keep draconic power from becoming simple spectacle. Her silence and intervention sharpen the difference between witness, judgment, and apology.",
-      "revealChapter": 32,
+      "description": "Shapeshifting golden-green dragon and biological daughter of Villentretenmerth, carrying the moral weight of her father's desperate rite twenty-three years ago.",
+      "details": "Saesenthessis refuses tyranny in any shape and stands witness over Jack's eastern reckoning without pretending ancient fire can erase human loss.",
+      "revealChapter": 19,
       "spoilerLevel": "open"
     },
     {
@@ -385,16 +438,16 @@
     },
     {
       "id": "nadir",
-      "name": "Nadir",
-      "title": "Pass-keeper and trader",
+      "name": "Nadir el-Kharim",
+      "title": "Korath Guide and Trader",
       "type": "Character",
       "factions": [
         "Elskerdeg Pass",
         "Zerrikania"
       ],
-      "description": "A practical pass-keeper whose humor and ledger-minded survival instincts ground the eastern journey.",
-      "details": "Nadir is useful because he refuses grandeur. He treats death, debt, water, and courage as things that must be counted honestly.",
-      "revealChapter": 33,
+      "description": "A sun-leathered Korath pass-keeper and caravan trader who counts everything in water-shares, shade, and honest debts.",
+      "details": "Nadir refuses northern grandeur and guides the company across the Frying Pan with dry merchant pragmatism.",
+      "revealChapter": 32,
       "spoilerLevel": "open"
     },
     {

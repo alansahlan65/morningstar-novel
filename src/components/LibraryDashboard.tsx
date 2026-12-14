@@ -18,7 +18,7 @@ const PART_METADATA: PartMetadata[] = [
     id: 1,
     title: 'PART I',
     name: 'BACK ON THE PATH',
-    blurb: 'A road of old wounds and harder choices.',
+    blurb: 'The road remembers what people deny.',
     colorClass: 'cover-part-1',
     chaptersCount: 5
   },
@@ -42,7 +42,7 @@ const PART_METADATA: PartMetadata[] = [
     id: 4,
     title: 'PART IV',
     name: 'BLOOD, CROWN, AND DRAGON',
-    blurb: 'A title is another kind of cage.',
+    blurb: 'Blood is only destiny when someone else needs a leash.',
     colorClass: 'cover-part-4',
     chaptersCount: 7
   },

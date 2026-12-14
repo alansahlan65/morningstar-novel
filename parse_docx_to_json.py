@@ -65,7 +65,7 @@ def parse_docx(file_path):
                 )
                 # Is it a part subtitle?
                 is_part_subtitle = (
-                    (style in ['PartSubtitle', 'MorningstarPartTheme', 'PartTheme', 'PartEpigraph'] and not is_part_name)
+                    (style in ['PartSubtitle', 'MorningstarSubtitle', 'MorningstarPartTheme', 'PartTheme', 'PartEpigraph'] and not is_part_name)
                     or (style == 'none' and jc == 'center' and idx > 1 and (previous_txt.startswith('PART ') or previous_previous_txt.startswith('PART ')) and not txt.isupper())
                 )
                 # Is it a chapter title?
@@ -147,12 +147,15 @@ def select_manuscript_files(doc_dir):
             continue
 
         match = re.match(
-            r'^(?:Fixed_Enhanced_)?Part[\s_]+([IVX]+)\.docx$',
+            r'^(?:Morningstar[\s_]+|Fixed_Enhanced_)?Part[\s_]+([IVX]+)\.docx$',
             filename,
             re.IGNORECASE,
         )
         if match:
-            files_by_part[roman_to_int(match.group(1))] = filename
+            part_num = roman_to_int(match.group(1))
+            # Prefer Morningstar Part *.docx over Fixed_Enhanced_ if both exist
+            if part_num not in files_by_part or filename.lower().startswith("morningstar"):
+                files_by_part[part_num] = filename
 
     return [files_by_part[part_number] for part_number in sorted(files_by_part)]
 
@@ -231,12 +234,12 @@ if __name__ == "__main__":
     parser.add_argument(
         "doc_dir",
         nargs="?",
-        default=os.path.join(root, "Enhanced First Person Manuscript - Use"),
+        default=os.path.join(root, "Rewritten Manuscript"),
     )
     parser.add_argument(
         "output_path",
         nargs="?",
-        default=os.path.join(root, "src", "data", "manuscript-first-person.json"),
+        default=os.path.join(root, "src", "data", "manuscript-v5.json"),
     )
     arguments = parser.parse_args()
     build_manuscript(arguments.doc_dir, arguments.output_path)

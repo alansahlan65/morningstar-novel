@@ -16,7 +16,7 @@ const PART_METADATA: PartMetadata[] = [
     id: 1,
     title: 'PART I',
     name: 'BACK ON THE PATH',
-    blurb: 'A road of old wounds and harder choices.',
+    blurb: 'The road remembers what people deny.',
     colorClass: 'cover-part-1',
     description: 'Jack Morningstar returns to the Path in the volatile aftermath of Nilfgaard’s victory. Tracking unusual contract markings across poorer hamlets, he uncovers the surveillance net of Sorel’s institutional Black Ink agents.'
   },
@@ -34,13 +34,13 @@ const PART_METADATA: PartMetadata[] = [
     name: 'WOLVES, INK, AND SONGS',
     blurb: 'The past is not buried if someone kept the key.',
     colorClass: 'cover-part-3',
-    description: 'The search for vesemir’s caches directs Jack back to Kaer Morhen. Within the dilapidated fortress of the Wolf School, Yennefer uncovers details of the mutagen containment project, and Dandelion traces Novigrad rumors.'
+    description: 'The search for Vesemir’s caches directs Jack back to Kaer Morhen. Within the dilapidated fortress of the Wolf School, Yennefer uncovers details of the mutagen containment project, and Dandelion traces Novigrad rumors.'
   },
   {
     id: 4,
     title: 'PART IV',
     name: 'BLOOD, CROWN, AND DRAGON',
-    blurb: 'A title is another kind of cage.',
+    blurb: 'Blood is only destiny when someone else needs a leash.',
     colorClass: 'cover-part-4',
     description: 'Cirilla’s entrance as Empress-elect of Nilfgaard brings royal courts and heavy power networks into play. Jack’s dormant bloodline symptoms begin to emerge, and Jacob’s military proof is uncovered.'
   },
@@ -58,7 +58,7 @@ const PART_METADATA: PartMetadata[] = [
     name: 'ZERRIKANIA AND THE OBSIDIAN CROWN',
     blurb: 'The land that made the bloodline will either claim Jack or reveal him.',
     colorClass: 'cover-part-6',
-    description: 'To replace the failing containment seals, Jack must cross the scorching Frying Pan desert into Zerrikania. Guided by Asha and Tala, he faces Sorel’s military siege at the star-temple to make a final choice.'
+    description: 'To confront the failing containment seals, Jack crosses the scorching Frying Pan desert into Zerrikania. Guided by Asha and Tala, he faces Brother Cazren and Black Ink at the Sanctuary of the Faithel to make a final choice.'
   }
 ];
 

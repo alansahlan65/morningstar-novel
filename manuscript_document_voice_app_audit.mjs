@@ -1,82 +1,155 @@
 import fs from "node:fs";
 
-const manuscript = JSON.parse(
-  fs.readFileSync("src/data/manuscript-first-person.json", "utf8")
-);
-const metadata = JSON.parse(
-  fs.readFileSync("src/data/document-voice-first-person.json", "utf8")
-);
 const css = fs.readFileSync("src/index.css", "utf8");
 
-const chapters = new Map();
-for (const part of manuscript) {
-  for (const chapter of part.chapters) {
-    chapters.set(chapter.chapter_id, chapter);
+function auditVariant({
+  name,
+  manuscriptPath,
+  metadataPath,
+  expectedChapters,
+  expectedFull,
+  sampleAssertions,
+  italicsPath = null,
+}) {
+  const manuscript = JSON.parse(fs.readFileSync(manuscriptPath, "utf8"));
+  const metadata = JSON.parse(fs.readFileSync(metadataPath, "utf8"));
+
+  const chapters = new Map();
+  for (const part of manuscript) {
+    for (const chapter of part.chapters) {
+      chapters.set(chapter.chapter_id, chapter);
+    }
   }
-}
 
-let fullParagraphs = 0;
-let partialParagraphs = 0;
-let sentenceSpans = 0;
-
-for (const [chapterIdText, paragraphEntries] of Object.entries(metadata)) {
-  const chapterId = Number(chapterIdText);
-  const chapter = chapters.get(chapterId);
-  if (!chapter) {
-    throw new Error(`Unknown chapter in document-voice metadata: ${chapterId}`);
+  if (manuscript.length !== 6 || chapters.size !== expectedChapters) {
+    throw new Error(
+      `${name}: expected 6 parts and ${expectedChapters} chapters, found ${manuscript.length} parts / ${chapters.size} chapters`
+    );
   }
 
-  for (const [indexText, value] of Object.entries(paragraphEntries)) {
-    const index = Number(indexText);
-    const paragraph = chapter.paragraphs[index];
-    if (paragraph === undefined) {
-      throw new Error(`Missing paragraph CH ${chapterId} p${index}`);
+  let fullParagraphs = 0;
+  let partialParagraphs = 0;
+  let sentenceSpans = 0;
+
+  for (const [chapterIdText, paragraphEntries] of Object.entries(metadata)) {
+    const chapterId = Number(chapterIdText);
+    const chapter = chapters.get(chapterId);
+    if (!chapter) {
+      throw new Error(`${name}: unknown chapter in document-voice metadata: ${chapterId}`);
     }
 
-    if (value === true) {
-      fullParagraphs += 1;
-      continue;
-    }
+    for (const [indexText, value] of Object.entries(paragraphEntries)) {
+      const index = Number(indexText);
+      const paragraph = chapter.paragraphs[index];
+      if (paragraph === undefined) {
+        throw new Error(`${name}: missing paragraph CH ${chapterId} p${index}`);
+      }
 
-    if (!Array.isArray(value) || value.length === 0) {
-      throw new Error(`Invalid span metadata CH ${chapterId} p${index}`);
-    }
+      if (value === true) {
+        fullParagraphs += 1;
+        continue;
+      }
 
-    partialParagraphs += 1;
-    sentenceSpans += value.length;
-    for (const span of value) {
-      if (!paragraph.includes(span)) {
-        throw new Error(`Missing span in CH ${chapterId} p${index}: ${span}`);
+      if (!Array.isArray(value) || value.length === 0) {
+        throw new Error(`${name}: invalid span metadata CH ${chapterId} p${index}`);
+      }
+
+      partialParagraphs += 1;
+      sentenceSpans += value.length;
+      for (const span of value) {
+        if (!paragraph.includes(span)) {
+          throw new Error(`${name}: missing span in CH ${chapterId} p${index}: ${span}`);
+        }
       }
     }
   }
-}
 
-if (fullParagraphs !== 153) {
-  throw new Error(`Expected 153 full document paragraphs, found ${fullParagraphs}`);
-}
-if (partialParagraphs !== 0) {
-  throw new Error(`Expected 0 mixed document paragraphs, found ${partialParagraphs}`);
-}
-if (sentenceSpans !== 0) {
-  throw new Error(`Expected 0 sentence spans, found ${sentenceSpans}`);
-}
+  if (fullParagraphs !== expectedFull) {
+    throw new Error(
+      `${name}: expected ${expectedFull} full document paragraphs, found ${fullParagraphs}`
+    );
+  }
+  if (partialParagraphs !== 0) {
+    throw new Error(`${name}: expected 0 mixed document paragraphs, found ${partialParagraphs}`);
+  }
+  if (sentenceSpans !== 0) {
+    throw new Error(`${name}: expected 0 sentence spans, found ${sentenceSpans}`);
+  }
 
-const assertDocumentParagraph = (needle, label) => {
-  for (const chapter of chapters.values()) {
-    const index = chapter.paragraphs.findIndex((paragraph) => paragraph.includes(needle));
-    if (index !== -1) {
-      if (metadata[chapter.chapter_id]?.[index] !== true) {
-        throw new Error(`${label} is not classified as document voice`);
+  for (const [needle, label] of sampleAssertions) {
+    let found = false;
+    for (const chapter of chapters.values()) {
+      const index = chapter.paragraphs.findIndex((paragraph) => paragraph.includes(needle));
+      if (index !== -1) {
+        if (metadata[chapter.chapter_id]?.[index] !== true) {
+          throw new Error(`${name}: ${label} is not classified as document voice`);
+        }
+        found = true;
+        break;
       }
-      return;
+    }
+    if (!found) {
+      throw new Error(`${name}: ${label} is missing from manuscript`);
     }
   }
-  throw new Error(`${label} is missing from the enhanced manuscript`);
-};
 
-assertDocumentParagraph("Subject displays unusual field effect", "Part I field report");
-assertDocumentParagraph("LIVING CHAMBER POSSIBILITY", "Part V LIVING CHAMBER report");
+  let italicSpans = 0;
+  if (italicsPath) {
+    const italics = JSON.parse(fs.readFileSync(italicsPath, "utf8"));
+    for (const [chapterIdText, paraEntries] of Object.entries(italics)) {
+      const chapter = chapters.get(Number(chapterIdText));
+      if (!chapter) {
+        throw new Error(`${name}: unknown chapter in inline-italics: ${chapterIdText}`);
+      }
+      for (const [idxText, ranges] of Object.entries(paraEntries)) {
+        const paragraph = chapter.paragraphs[Number(idxText)];
+        if (paragraph === undefined) {
+          throw new Error(`${name}: missing paragraph in inline-italics CH ${chapterIdText} p${idxText}`);
+        }
+        let cursor = 0;
+        for (const [start, end] of ranges) {
+          if (start < cursor || end <= start || end > paragraph.length) {
+            throw new Error(
+              `${name}: invalid italic range [${start},${end}] in CH ${chapterIdText} p${idxText}`
+            );
+          }
+          cursor = end;
+          italicSpans += 1;
+        }
+      }
+    }
+    if (italicSpans === 0) {
+      throw new Error(`${name}: expected inline italic spans, found 0`);
+    }
+  }
+
+  return { fullParagraphs, partialParagraphs, sentenceSpans, italicSpans };
+}
+
+const v5Result = auditVariant({
+  name: "v5-first-person",
+  manuscriptPath: "src/data/manuscript-v5.json",
+  metadataPath: "src/data/document-voice-v5.json",
+  italicsPath: "src/data/inline-italics-v5.json",
+  expectedChapters: 42,
+  expectedFull: 223,
+  sampleAssertions: [
+    ["Preliminary Field Return, Office of the Senior Examiner", "Part I field report"],
+    ["LIVING CHAMBER: REJECTED.", "Part V LIVING CHAMBER report"],
+  ],
+});
+
+const oldFpResult = auditVariant({
+  name: "first-person",
+  manuscriptPath: "src/data/manuscript-first-person.json",
+  metadataPath: "src/data/document-voice-first-person.json",
+  expectedChapters: 43,
+  expectedFull: 156,
+  sampleAssertions: [
+    ["Subject displays unusual field effect", "Part I field report"],
+    ["LIVING CHAMBER POSSIBILITY", "Part V LIVING CHAMBER report"],
+  ],
+});
 
 if (!/--font-prose:\s*'EB Garamond'/.test(css)) {
   throw new Error("Default manuscript prose font is not EB Garamond");
@@ -103,5 +176,5 @@ if (!/\.prose-column p\s*\{[^}]*white-space:\s*pre-line/s.test(css)) {
 }
 
 console.log(
-  `document_voice_app_audit=pass full=${fullParagraphs} partial=${partialParagraphs} spans=${sentenceSpans}`
+  `document_voice_app_audit=pass v5_full=${v5Result.fullParagraphs} v5_italics=${v5Result.italicSpans} old_fp_full=${oldFpResult.fullParagraphs}`
 );
