@@ -21,6 +21,13 @@ export interface ReaderSettings {
   lineSpacing: '1.4' | '1.6' | '1.8';
   contentWidth: '55ch' | '65ch' | '75ch';
   textAlign: 'left' | 'justify';
+  showExplicitScenes: boolean;
+}
+
+export interface PendingScrollTarget {
+  chapterId: number;
+  paragraphIndex: number;
+  nonce: number;
 }
 
 export type ViewState = 'library' | 'part-detail' | 'reading';
@@ -52,6 +59,9 @@ interface ReaderContextType {
   goToLibrary: () => void;
   goToPartDetail: (partId: number) => void;
   goToReading: () => void;
+  jumpToScene: (chapterId: number, paragraphIndex: number) => void;
+  pendingScrollTarget: PendingScrollTarget | null;
+  clearPendingScrollTarget: () => void;
   
   // Progress computations
   getBookProgress: () => number;
@@ -67,6 +77,7 @@ const DEFAULT_SETTINGS: ReaderSettings = {
   lineSpacing: '1.6',
   contentWidth: '65ch',
   textAlign: 'justify',
+  showExplicitScenes: false,
 };
 
 const getPovStorageKey = (pov: ManuscriptPov, key: string) => `morningstar-${pov}-${key}`;
@@ -158,6 +169,7 @@ export const ReaderProvider: React.FC<{ children: React.ReactNode }> = ({ childr
         lineSpacing: merged.lineSpacing,
         contentWidth: merged.contentWidth,
         textAlign: merged.textAlign,
+        showExplicitScenes: Boolean(merged.showExplicitScenes),
       };
     } catch {
       return DEFAULT_SETTINGS;
@@ -186,6 +198,7 @@ export const ReaderProvider: React.FC<{ children: React.ReactNode }> = ({ childr
   const [encOpen, setEncOpen] = useState<boolean>(false);
   const [settingsOpen, setSettingsOpen] = useState<boolean>(false);
   const [mobileActivePanel, setMobileActivePanel] = useState<'none' | 'toc' | 'settings' | 'enc'>('none');
+  const [pendingScrollTarget, setPendingScrollTarget] = useState<PendingScrollTarget | null>(null);
 
   // Dashboard routing states
   const [viewState, setViewState] = useState<ViewState>(() => {
@@ -290,6 +303,24 @@ export const ReaderProvider: React.FC<{ children: React.ReactNode }> = ({ childr
     localStorage.setItem('morningstar-view-state', 'reading');
   };
 
+  const clearPendingScrollTarget = () => {
+    setPendingScrollTarget(null);
+  };
+
+  const jumpToScene = (chapterId: number, paragraphIndex: number) => {
+    _setCurrentChapterId(chapterId);
+    _setCurrentParagraphIndex(paragraphIndex);
+    writeProgress(activeManuscriptPov, chapterId, paragraphIndex);
+    setPendingScrollTarget({
+      chapterId,
+      paragraphIndex,
+      nonce: Date.now(),
+    });
+    setViewState('reading');
+    localStorage.setItem('morningstar-view-state', 'reading');
+    setMobileActivePanel('none');
+  };
+
   const getBookProgress = () => {
     const totalChapters = activeManuscript.reduce((acc, part) => acc + part.chapters.length, 0) || 1;
     const currentPart = activeManuscript.find(p => p.chapters.some(c => c.chapter_id === currentChapterId));
@@ -362,6 +393,9 @@ export const ReaderProvider: React.FC<{ children: React.ReactNode }> = ({ childr
         goToLibrary,
         goToPartDetail,
         goToReading,
+        jumpToScene,
+        pendingScrollTarget,
+        clearPendingScrollTarget,
         
         // Progress utilities
         getBookProgress,

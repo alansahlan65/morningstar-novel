@@ -2,10 +2,12 @@ import React from 'react';
 import { useReader } from '../context/ReaderContext';
 import type { ReaderSettings } from '../context/ReaderContext';
 import { MANUSCRIPT_OPTIONS } from '../data/manuscripts';
-import { Sun, Moon, AlignLeft, AlignJustify, Type, BookOpen } from 'lucide-react';
+import { EXPLICIT_SCENES_BY_POV } from '../data/explicitScenes';
+import { Sun, Moon, AlignLeft, AlignJustify, Type, BookOpen, Flame, ChevronRight } from 'lucide-react';
 
 export const SettingsPanel: React.FC<{ isFullWidth?: boolean }> = ({ isFullWidth = false }) => {
-  const { settings, updateSetting } = useReader();
+  const { settings, updateSetting, activeManuscriptPov, jumpToScene } = useReader();
+  const explicitScenes = EXPLICIT_SCENES_BY_POV[activeManuscriptPov] ?? [];
 
   const themes: { value: ReaderSettings['theme']; label: string; icon: React.ReactNode }[] = [
     { value: 'dark', label: 'Dark Mode', icon: <Moon className="w-4 h-4" /> },
@@ -237,6 +239,121 @@ export const SettingsPanel: React.FC<{ isFullWidth?: boolean }> = ({ isFullWidth
             </button>
           ))}
         </div>
+      </div>
+
+      {/* Explicit Scenes Quick Jump */}
+      <div
+        style={{
+          display: 'flex',
+          flexDirection: 'column',
+          gap: '0.65rem',
+          gridColumn: isFullWidth ? '1 / -1' : undefined,
+          borderTop: isFullWidth ? '1px solid var(--reader-border-color)' : undefined,
+          paddingTop: isFullWidth ? '1.25rem' : undefined,
+        }}
+      >
+        <span style={{ display: 'flex', alignItems: 'center', gap: '0.35rem', fontSize: '0.75rem', fontWeight: 600, textTransform: 'uppercase', color: 'var(--reader-muted-color)', letterSpacing: '0.05rem' }}>
+          <Flame className="w-3.5 h-3.5" /> Explicit Scenes Index
+        </span>
+        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.5rem', maxWidth: isFullWidth ? '340px' : undefined }}>
+          <button
+            type="button"
+            onClick={() => updateSetting('showExplicitScenes', false)}
+            className="btn-transition"
+            aria-pressed={!settings.showExplicitScenes}
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              padding: '0.5rem',
+              border: '1px solid',
+              borderColor: !settings.showExplicitScenes ? 'var(--color-crimson)' : 'var(--reader-border-color)',
+              backgroundColor: !settings.showExplicitScenes ? 'var(--color-crimson-dim)' : 'transparent',
+              color: !settings.showExplicitScenes ? 'var(--color-crimson)' : 'var(--reader-color)',
+              borderRadius: '4px',
+              cursor: 'pointer',
+              fontFamily: 'var(--font-ui)',
+              fontSize: '0.75rem',
+              fontWeight: !settings.showExplicitScenes ? 600 : 400,
+            }}
+          >
+            Hidden
+          </button>
+          <button
+            type="button"
+            onClick={() => updateSetting('showExplicitScenes', true)}
+            className="btn-transition"
+            aria-pressed={settings.showExplicitScenes}
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              gap: '0.35rem',
+              padding: '0.5rem',
+              border: '1px solid',
+              borderColor: settings.showExplicitScenes ? 'var(--color-crimson)' : 'var(--reader-border-color)',
+              backgroundColor: settings.showExplicitScenes ? 'var(--color-crimson-dim)' : 'transparent',
+              color: settings.showExplicitScenes ? 'var(--color-crimson)' : 'var(--reader-color)',
+              borderRadius: '4px',
+              cursor: 'pointer',
+              fontFamily: 'var(--font-ui)',
+              fontSize: '0.75rem',
+              fontWeight: settings.showExplicitScenes ? 600 : 400,
+            }}
+          >
+            Show List ({explicitScenes.length})
+          </button>
+        </div>
+
+        {settings.showExplicitScenes && (
+          <div
+            style={{
+              display: 'grid',
+              gridTemplateColumns: isFullWidth ? 'repeat(auto-fill, minmax(260px, 1fr))' : '1fr',
+              gap: '0.5rem',
+              marginTop: '0.25rem',
+            }}
+          >
+            {explicitScenes.map((scene) => (
+              <button
+                key={scene.id}
+                type="button"
+                onClick={() => jumpToScene(scene.chapterId, scene.paragraphIndex)}
+                className="btn-transition"
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'space-between',
+                  gap: '0.65rem',
+                  width: '100%',
+                  textAlign: 'left',
+                  padding: '0.65rem 0.75rem',
+                  border: '1px solid var(--reader-border-color)',
+                  borderRadius: '6px',
+                  backgroundColor: 'var(--reader-panel-bg)',
+                  color: 'var(--reader-color)',
+                  cursor: 'pointer',
+                  fontFamily: 'var(--font-ui)',
+                }}
+              >
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '0.2rem', minWidth: 0 }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', flexWrap: 'wrap' }}>
+                    <span style={{ fontSize: '0.62rem', fontWeight: 700, letterSpacing: '0.06rem', textTransform: 'uppercase', color: 'var(--color-crimson)' }}>
+                      {scene.partLabel} · Ch {scene.chapterId}
+                    </span>
+                  </div>
+                  <span style={{ fontSize: '0.8rem', fontWeight: 600, color: 'var(--reader-color)', lineHeight: 1.3 }}>
+                    {scene.partner} — {scene.title}
+                  </span>
+                  <span style={{ fontSize: '0.7rem', color: 'var(--reader-muted-color)', lineHeight: 1.35 }}>
+                    {scene.summary}
+                  </span>
+                </div>
+                <ChevronRight className="w-4 h-4" style={{ color: 'var(--color-crimson)', flexShrink: 0 }} />
+              </button>
+            ))}
+          </div>
+        )}
       </div>
       </div>
     </div>

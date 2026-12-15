@@ -13,7 +13,9 @@ export const ProseViewer: React.FC = () => {
     addBookmark,
     removeBookmark,
     activeManuscript,
-    activeManuscriptPov
+    activeManuscriptPov,
+    pendingScrollTarget,
+    clearPendingScrollTarget
   } = useReader();
 
   const containerRef = useRef<HTMLDivElement>(null);
@@ -123,6 +125,10 @@ export const ProseViewer: React.FC = () => {
 
   // 3. Handle restoring scroll position when the chapter loads
   useEffect(() => {
+    if (pendingScrollTarget && pendingScrollTarget.chapterId === currentChapterId) {
+      return;
+    }
+
     const savedParagraph = currentParagraphIndexRef.current;
 
     // Scroll to the saved paragraph index on load
@@ -138,7 +144,35 @@ export const ProseViewer: React.FC = () => {
       // Scroll to top
       window.scrollTo(0, 0);
     }
-  }, [activeManuscriptPov, currentChapterId]);
+  }, [activeManuscriptPov, currentChapterId, pendingScrollTarget]);
+
+  // 3b. Handle explicit scene / direct paragraph jumps
+  useEffect(() => {
+    if (!pendingScrollTarget || pendingScrollTarget.chapterId !== currentChapterId) {
+      return;
+    }
+
+    let highlightTimer: number | null = null;
+    const scrollTimer = window.setTimeout(() => {
+      const el = document.getElementById(`p-${pendingScrollTarget.paragraphIndex}`);
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        const previousBg = el.style.backgroundColor;
+        el.style.backgroundColor = 'var(--color-crimson-dim)';
+        highlightTimer = window.setTimeout(() => {
+          el.style.backgroundColor = previousBg;
+        }, 1800);
+      }
+      clearPendingScrollTarget();
+    }, 120);
+
+    return () => {
+      window.clearTimeout(scrollTimer);
+      if (highlightTimer !== null) {
+        window.clearTimeout(highlightTimer);
+      }
+    };
+  }, [pendingScrollTarget, currentChapterId, clearPendingScrollTarget]);
 
   if (!currentData) {
     return (
