@@ -24,6 +24,7 @@ export const ProseViewer: React.FC = () => {
 
   const [menuParaIndex, setMenuParaIndex] = React.useState<number | null>(null);
   const [menuCoords, setMenuCoords] = React.useState<{ x: number; y: number } | null>(null);
+  const [highlightedPara, setHighlightedPara] = React.useState<{ chapterId: number; paragraphIndex: number } | null>(null);
   const pressTimer = useRef<number | null>(null);
   const startCoords = useRef<{ x: number; y: number }>({ x: 0, y: 0 });
 
@@ -152,27 +153,28 @@ export const ProseViewer: React.FC = () => {
       return;
     }
 
-    let highlightTimer: number | null = null;
+    const targetParagraph = pendingScrollTarget.paragraphIndex;
     const scrollTimer = window.setTimeout(() => {
-      const el = document.getElementById(`p-${pendingScrollTarget.paragraphIndex}`);
+      const el = document.getElementById(`p-${targetParagraph}`);
       if (el) {
         el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        const previousBg = el.style.backgroundColor;
-        el.style.backgroundColor = 'var(--color-crimson-dim)';
-        highlightTimer = window.setTimeout(() => {
-          el.style.backgroundColor = previousBg;
-        }, 1800);
+        setHighlightedPara({ chapterId: currentChapterId, paragraphIndex: targetParagraph });
       }
       clearPendingScrollTarget();
     }, 120);
 
     return () => {
       window.clearTimeout(scrollTimer);
-      if (highlightTimer !== null) {
-        window.clearTimeout(highlightTimer);
-      }
     };
   }, [pendingScrollTarget, currentChapterId, clearPendingScrollTarget]);
+
+  useEffect(() => {
+    if (!highlightedPara) return;
+    const timer = window.setTimeout(() => {
+      setHighlightedPara(null);
+    }, 1800);
+    return () => window.clearTimeout(timer);
+  }, [highlightedPara]);
 
   if (!currentData) {
     return (
@@ -236,6 +238,9 @@ export const ProseViewer: React.FC = () => {
           }
 
           const bookmarked = isBookmarked(idx);
+          const isHighlighted =
+            highlightedPara?.chapterId === currentChapterId &&
+            highlightedPara?.paragraphIndex === idx;
           const isFlush = idx === 0 || chapter.paragraphs[idx - 1] === "---";
           const documentVoiceSegments = getDocumentVoiceSegments(
             activeManuscriptPov,
@@ -265,7 +270,7 @@ export const ProseViewer: React.FC = () => {
                 border: bookmarked ? '1px solid var(--color-crimson)' : '1px solid transparent',
                 paddingLeft: '0.75rem',
                 paddingRight: '0.75rem',
-                backgroundColor: bookmarked ? 'var(--color-crimson-dim)' : 'transparent',
+                backgroundColor: bookmarked || isHighlighted ? 'var(--color-crimson-dim)' : 'transparent',
                 borderRadius: '4px',
                 transition: 'border-color 0.25s ease, background-color 0.25s ease',
                 userSelect: 'text',
