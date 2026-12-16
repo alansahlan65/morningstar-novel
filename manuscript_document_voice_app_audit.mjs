@@ -126,6 +126,19 @@ function auditVariant({
   return { fullParagraphs, partialParagraphs, sentenceSpans, italicSpans };
 }
 
+const v6Result = auditVariant({
+  name: "v6-first-person",
+  manuscriptPath: "src/data/manuscript-v6.json",
+  metadataPath: "src/data/document-voice-v6.json",
+  italicsPath: "src/data/inline-italics-v6.json",
+  expectedChapters: 42,
+  expectedFull: 223,
+  sampleAssertions: [
+    ["Preliminary Field Return, Office of the Senior Examiner", "Part I field report"],
+    ["LIVING CHAMBER: REJECTED.", "Part V LIVING CHAMBER report"],
+  ],
+});
+
 const v5Result = auditVariant({
   name: "v5-first-person",
   manuscriptPath: "src/data/manuscript-v5.json",
@@ -176,5 +189,5 @@ if (!/\.prose-column p\s*\{[^}]*white-space:\s*pre-line/s.test(css)) {
 }
 
 console.log(
-  `document_voice_app_audit=pass v5_full=${v5Result.fullParagraphs} v5_italics=${v5Result.italicSpans} old_fp_full=${oldFpResult.fullParagraphs}`
+  `document_voice_app_audit=pass v6_full=${v6Result.fullParagraphs} v6_italics=${v6Result.italicSpans} v5_full=${v5Result.fullParagraphs} v5_italics=${v5Result.italicSpans} old_fp_full=${oldFpResult.fullParagraphs}`
 );

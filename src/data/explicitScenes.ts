@@ -12,6 +12,58 @@ export interface ExplicitScene {
 }
 
 export const EXPLICIT_SCENES_BY_POV: Record<ManuscriptPov, ExplicitScene[]> = {
+  'v6-first-person': [
+    {
+      id: 'v6-mara',
+      partner: 'Mara Veyr',
+      title: 'Infirmary Night',
+      partLabel: 'PART I',
+      chapterId: 4,
+      chapterTitle: 'What the Road Becomes',
+      paragraphIndex: 125,
+      summary: "Above the cooper's stave-yard after the ambush",
+    },
+    {
+      id: 'v6-yennefer',
+      partner: 'Yennefer of Vengerberg',
+      title: 'Storm at the Velvet Hart',
+      partLabel: 'PART IV',
+      chapterId: 21,
+      chapterTitle: 'Lilac and Storm',
+      paragraphIndex: 93,
+      summary: 'Upstairs in the rain-lashed suite after breaking the ward',
+    },
+    {
+      id: 'v6-ciri-first',
+      partner: 'Ciri',
+      title: 'First Night',
+      partLabel: 'PART IV',
+      chapterId: 23,
+      chapterTitle: 'The Paper Invitation',
+      paragraphIndex: 92,
+      summary: "By the hearth after sabotaging Sorel's calling bead",
+    },
+    {
+      id: 'v6-tala',
+      partner: 'Tala',
+      title: 'Behind the Copper Screen',
+      partLabel: 'PART VI',
+      chapterId: 33,
+      chapterTitle: 'Elskerdeg Pass',
+      paragraphIndex: 130,
+      summary: 'In the warm sandstone alcove on the third tier',
+    },
+    {
+      id: 'v6-ciri-finale',
+      partner: 'Ciri',
+      title: 'Reunion Finale',
+      partLabel: 'PART VI',
+      chapterId: 42,
+      chapterTitle: 'The Road, Still There',
+      paragraphIndex: 124,
+      summary: 'Three months into recovery behind a closed oak door',
+    },
+  ],
   'v5-first-person': [
     {
       id: 'v5-mara',
