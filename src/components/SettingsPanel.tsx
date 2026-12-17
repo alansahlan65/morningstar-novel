@@ -68,7 +68,7 @@ export const SettingsPanel: React.FC<{ isFullWidth?: boolean }> = ({ isFullWidth
               className="btn-transition"
               aria-pressed={settings.manuscriptPov === option.value}
               style={{
-                gridColumn: optionIdx === 0 ? '1 / -1' : undefined,
+                gridColumn: optionIdx === 0 || (optionIdx === MANUSCRIPT_OPTIONS.length - 1 && (MANUSCRIPT_OPTIONS.length - 1) % 2 === 1) ? '1 / -1' : undefined,
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',

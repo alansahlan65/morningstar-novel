@@ -126,6 +126,19 @@ function auditVariant({
   return { fullParagraphs, partialParagraphs, sentenceSpans, italicSpans };
 }
 
+const v7PolishedResult = auditVariant({
+  name: "v7-first-person-polished",
+  manuscriptPath: "src/data/manuscript-v7-polished.json",
+  metadataPath: "src/data/document-voice-v7-polished.json",
+  italicsPath: "src/data/inline-italics-v7-polished.json",
+  expectedChapters: 42,
+  expectedFull: 93,
+  sampleAssertions: [
+    ["Notice of Bounty: Forty silver crowns upon proof of slaughter", "Part I bounty notice"],
+    ["THE LIVING CHAMBER.", "Part V LIVING CHAMBER extract"],
+  ],
+});
+
 const v7Result = auditVariant({
   name: "v7-first-person",
   manuscriptPath: "src/data/manuscript-v7.json",
@@ -202,5 +215,5 @@ if (!/\.prose-column p\s*\{[^}]*white-space:\s*pre-line/s.test(css)) {
 }
 
 console.log(
-  `document_voice_app_audit=pass v7_full=${v7Result.fullParagraphs} v7_italics=${v7Result.italicSpans} v6_full=${v6Result.fullParagraphs} v6_italics=${v6Result.italicSpans} v5_full=${v5Result.fullParagraphs} v5_italics=${v5Result.italicSpans} old_fp_full=${oldFpResult.fullParagraphs}`
+  `document_voice_app_audit=pass v7p_full=${v7PolishedResult.fullParagraphs} v7p_italics=${v7PolishedResult.italicSpans} v7_full=${v7Result.fullParagraphs} v7_italics=${v7Result.italicSpans} v6_full=${v6Result.fullParagraphs} v6_italics=${v6Result.italicSpans} v5_full=${v5Result.fullParagraphs} v5_italics=${v5Result.italicSpans} old_fp_full=${oldFpResult.fullParagraphs}`
 );

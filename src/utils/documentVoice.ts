@@ -1,3 +1,5 @@
+import v7PolishedDocumentVoice from '../data/document-voice-v7-polished.json';
+import v7PolishedInlineItalics from '../data/inline-italics-v7-polished.json';
 import v7DocumentVoice from '../data/document-voice-v7.json';
 import v7InlineItalics from '../data/inline-italics-v7.json';
 import v6DocumentVoice from '../data/document-voice-v6.json';
@@ -17,6 +19,8 @@ export interface DocumentVoiceSegment {
   isItalic?: boolean;
 }
 
+const V7_POLISHED_DOCUMENT_VOICE = v7PolishedDocumentVoice as DocumentVoiceMap;
+const V7_POLISHED_INLINE_ITALICS = v7PolishedInlineItalics as unknown as InlineItalicsMap;
 const V7_DOCUMENT_VOICE = v7DocumentVoice as DocumentVoiceMap;
 const V7_INLINE_ITALICS = v7InlineItalics as unknown as InlineItalicsMap;
 const V6_DOCUMENT_VOICE = v6DocumentVoice as DocumentVoiceMap;
@@ -57,6 +61,10 @@ const getDocumentVoiceEntry = (
   chapterId: number,
   index: number
 ): DocumentVoiceEntry | undefined => {
+  if (pov === 'v7-first-person-polished') {
+    return V7_POLISHED_DOCUMENT_VOICE[String(chapterId)]?.[String(index)];
+  }
+
   if (pov === 'v7-first-person') {
     return V7_DOCUMENT_VOICE[String(chapterId)]?.[String(index)];
   }
@@ -132,6 +140,10 @@ export const getDocumentVoiceSegments = (
   }
 
   if (!entry) {
+    if (pov === 'v7-first-person-polished') {
+      const italicRanges = V7_POLISHED_INLINE_ITALICS[String(chapterId)]?.[String(index)];
+      return splitInlineItalics(paragraph, italicRanges);
+    }
     if (pov === 'v7-first-person') {
       const italicRanges = V7_INLINE_ITALICS[String(chapterId)]?.[String(index)];
       return splitInlineItalics(paragraph, italicRanges);

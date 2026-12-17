@@ -12,6 +12,48 @@ export interface ExplicitScene {
 }
 
 export const EXPLICIT_SCENES_BY_POV: Record<ManuscriptPov, ExplicitScene[]> = {
+  'v7-first-person-polished': [
+    {
+      id: 'v7p-mara',
+      partner: 'Mara Veyr',
+      title: 'Infirmary Night',
+      partLabel: 'PART I',
+      chapterId: 4,
+      chapterTitle: 'What the Road Becomes',
+      paragraphIndex: 98,
+      summary: "Above the cooper's stave-yard after the ambush",
+    },
+    {
+      id: 'v7p-yennefer',
+      partner: 'Yennefer of Vengerberg',
+      title: 'Storm at The Chameleon',
+      partLabel: 'PART III',
+      chapterId: 15,
+      chapterTitle: 'The Teeth of the Chain',
+      paragraphIndex: 115,
+      summary: "Upstairs in the storm-lashed Novigrad loft after St. Luthar's Square",
+    },
+    {
+      id: 'v7p-ciri-first',
+      partner: 'Ciri',
+      title: 'First Night',
+      partLabel: 'PART IV',
+      chapterId: 23,
+      chapterTitle: 'The Paper Invitation',
+      paragraphIndex: 65,
+      summary: "By the hearth at The Velvet Hart after sabotaging Sorel's calling bead",
+    },
+    {
+      id: 'v7p-ciri-finale',
+      partner: 'Ciri',
+      title: 'Reunion Finale',
+      partLabel: 'PART VI',
+      chapterId: 42,
+      chapterTitle: 'The Road, Still There',
+      paragraphIndex: 118,
+      summary: 'Three months into recovery behind a closed sandstone door',
+    },
+  ],
   'v7-first-person': [
     {
       id: 'v7-mara',
