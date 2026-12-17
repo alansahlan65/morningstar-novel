@@ -155,11 +155,11 @@ export const ReaderProvider: React.FC<{ children: React.ReactNode }> = ({ childr
         ...parsed,
       };
       const isValidPov = merged.manuscriptPov && merged.manuscriptPov in MANUSCRIPTS;
-      if (!isValidPov || (parsed.settingsVersion ?? 0) < 3) {
+      if (!isValidPov || (parsed.settingsVersion ?? 0) < 4) {
         merged.manuscriptPov = DEFAULT_MANUSCRIPT_POV;
         localStorage.setItem(
           'morningstar-settings',
-          JSON.stringify({ ...merged, settingsVersion: 3 })
+          JSON.stringify({ ...merged, settingsVersion: 4 })
         );
       }
       return {
@@ -233,7 +233,7 @@ export const ReaderProvider: React.FC<{ children: React.ReactNode }> = ({ childr
       const next = { ...prev, [key]: value };
       localStorage.setItem(
         'morningstar-settings',
-        JSON.stringify({ ...next, settingsVersion: 3 })
+        JSON.stringify({ ...next, settingsVersion: 4 })
       );
       return next;
     });
