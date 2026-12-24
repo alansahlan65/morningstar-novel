@@ -122,7 +122,7 @@ export const ProseViewer: React.FC = () => {
     return () => {
       observerRef.current?.disconnect();
     };
-  }, [currentChapterId, setCurrentParagraphIndex]);
+  }, [activeManuscript, activeManuscriptPov, currentChapterId, setCurrentParagraphIndex]);
 
   // 3. Handle restoring scroll position when the chapter loads
   useEffect(() => {
@@ -216,7 +216,7 @@ export const ProseViewer: React.FC = () => {
     <div ref={containerRef} className="prose-column">
       
       {/* 4. Optional Part Opener Page (If this is Chapter 1 of a new Part) */}
-      {isFirstChapterOfPart && currentParagraphIndex === 0 && (
+      {isFirstChapterOfPart && (
         <div className="part-title-container">
           <span className="part-number">{part.part_title}</span>
           <h1 className="part-name">{part.part_name}</h1>

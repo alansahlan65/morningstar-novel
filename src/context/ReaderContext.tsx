@@ -1,11 +1,14 @@
 /* eslint-disable react-refresh/only-export-components */
-import React, { createContext, useContext, useState, useEffect } from 'react';
+import React, { createContext, useCallback, useContext, useState, useEffect } from 'react';
 import {
   DEFAULT_MANUSCRIPT_POV,
-  MANUSCRIPTS,
+  getCachedManuscript,
+  isValidManuscriptPov,
+  loadManuscript,
   type ManuscriptData,
   type ManuscriptPov,
 } from '../data/manuscripts';
+import { loadDocumentVoiceData } from '../utils/documentVoice';
 
 export interface Bookmark {
   chapterId: number;
@@ -154,7 +157,7 @@ export const ReaderProvider: React.FC<{ children: React.ReactNode }> = ({ childr
         ...DEFAULT_SETTINGS,
         ...parsed,
       };
-      const isValidPov = merged.manuscriptPov && merged.manuscriptPov in MANUSCRIPTS;
+      const isValidPov = isValidManuscriptPov(merged.manuscriptPov);
       if (!isValidPov || (parsed.settingsVersion ?? 0) < 5) {
         merged.manuscriptPov = DEFAULT_MANUSCRIPT_POV;
         localStorage.setItem(
@@ -177,7 +180,45 @@ export const ReaderProvider: React.FC<{ children: React.ReactNode }> = ({ childr
   });
 
   const activeManuscriptPov = settings.manuscriptPov;
-  const activeManuscript = MANUSCRIPTS[activeManuscriptPov];
+  const [loadedManuscripts, setLoadedManuscripts] = useState<Partial<Record<ManuscriptPov, ManuscriptData>>>(() => {
+    const initial = getCachedManuscript(settings.manuscriptPov) ?? getCachedManuscript(DEFAULT_MANUSCRIPT_POV);
+    return initial ? { [settings.manuscriptPov]: initial } : {};
+  });
+
+  useEffect(() => {
+    let cancelled = false;
+    const cached = getCachedManuscript(activeManuscriptPov);
+    if (cached) {
+      Promise.resolve(loadDocumentVoiceData(activeManuscriptPov)).then(() => {
+        if (!cancelled) {
+          setLoadedManuscripts((prev) =>
+            prev[activeManuscriptPov] === cached ? prev : { ...prev, [activeManuscriptPov]: cached }
+          );
+        }
+      });
+      return () => {
+        cancelled = true;
+      };
+    }
+
+    Promise.all([
+      loadManuscript(activeManuscriptPov),
+      loadDocumentVoiceData(activeManuscriptPov),
+    ]).then(([data]) => {
+      if (!cancelled) {
+        setLoadedManuscripts((prev) => ({ ...prev, [activeManuscriptPov]: data }));
+      }
+    });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [activeManuscriptPov]);
+
+  const activeManuscript =
+    loadedManuscripts[activeManuscriptPov] ??
+    getCachedManuscript(activeManuscriptPov) ??
+    [];
 
   // Load current progress
   const [currentChapterId, _setCurrentChapterId] = useState<number>(() => {
@@ -239,16 +280,16 @@ export const ReaderProvider: React.FC<{ children: React.ReactNode }> = ({ childr
     });
   };
 
-  const setCurrentChapterId = (id: number) => {
+  const setCurrentChapterId = useCallback((id: number) => {
     _setCurrentChapterId(id);
     _setCurrentParagraphIndex(0); // Reset scroll offset to top when chapter changes
     writeProgress(activeManuscriptPov, id, 0);
-  };
+  }, [activeManuscriptPov]);
 
-  const setCurrentParagraphIndex = (idx: number) => {
+  const setCurrentParagraphIndex = useCallback((idx: number) => {
     _setCurrentParagraphIndex(idx);
     writeProgress(activeManuscriptPov, currentChapterId, idx);
-  };
+  }, [activeManuscriptPov, currentChapterId]);
 
   // Sync settings properties on load and settings change
   useEffect(() => {
@@ -303,9 +344,9 @@ export const ReaderProvider: React.FC<{ children: React.ReactNode }> = ({ childr
     localStorage.setItem('morningstar-view-state', 'reading');
   };
 
-  const clearPendingScrollTarget = () => {
+  const clearPendingScrollTarget = useCallback(() => {
     setPendingScrollTarget(null);
-  };
+  }, []);
 
   const jumpToScene = (chapterId: number, paragraphIndex: number) => {
     _setCurrentChapterId(chapterId);

@@ -1,12 +1,5 @@
 import v7PolishedDocumentVoice from '../data/document-voice-v7-polished.json';
 import v7PolishedInlineItalics from '../data/inline-italics-v7-polished.json';
-import v7DocumentVoice from '../data/document-voice-v7.json';
-import v7InlineItalics from '../data/inline-italics-v7.json';
-import v6DocumentVoice from '../data/document-voice-v6.json';
-import v6InlineItalics from '../data/inline-italics-v6.json';
-import v5DocumentVoice from '../data/document-voice-v5.json';
-import v5InlineItalics from '../data/inline-italics-v5.json';
-import firstPersonDocumentVoice from '../data/document-voice-first-person.json';
 import type { ManuscriptPov } from '../data/manuscripts';
 
 type DocumentVoiceEntry = true | string[];
@@ -19,16 +12,57 @@ export interface DocumentVoiceSegment {
   isItalic?: boolean;
 }
 
-const V7_POLISHED_DOCUMENT_VOICE = v7PolishedDocumentVoice as DocumentVoiceMap;
-const V7_POLISHED_INLINE_ITALICS = v7PolishedInlineItalics as unknown as InlineItalicsMap;
-const V7_DOCUMENT_VOICE = v7DocumentVoice as DocumentVoiceMap;
-const V7_INLINE_ITALICS = v7InlineItalics as unknown as InlineItalicsMap;
-const V6_DOCUMENT_VOICE = v6DocumentVoice as DocumentVoiceMap;
-const V6_INLINE_ITALICS = v6InlineItalics as unknown as InlineItalicsMap;
-const V5_DOCUMENT_VOICE = v5DocumentVoice as DocumentVoiceMap;
-const V5_INLINE_ITALICS = v5InlineItalics as unknown as InlineItalicsMap;
-const FIRST_PERSON_DOCUMENT_VOICE =
-  firstPersonDocumentVoice as DocumentVoiceMap;
+const documentVoiceCache: Partial<Record<ManuscriptPov, DocumentVoiceMap>> = {
+  'v7-first-person-polished': v7PolishedDocumentVoice as DocumentVoiceMap,
+};
+
+const inlineItalicsCache: Partial<Record<ManuscriptPov, InlineItalicsMap>> = {
+  'v7-first-person-polished': v7PolishedInlineItalics as unknown as InlineItalicsMap,
+};
+
+export const loadDocumentVoiceData = async (pov: ManuscriptPov): Promise<void> => {
+  if (pov === 'v7-first-person-polished' || pov === 'third-person') {
+    return;
+  }
+  if (documentVoiceCache[pov]) {
+    return;
+  }
+
+  if (pov === 'v7-first-person') {
+    const [dv, it] = await Promise.all([
+      import('../data/document-voice-v7.json'),
+      import('../data/inline-italics-v7.json'),
+    ]);
+    documentVoiceCache[pov] = dv.default as DocumentVoiceMap;
+    inlineItalicsCache[pov] = it.default as unknown as InlineItalicsMap;
+    return;
+  }
+
+  if (pov === 'v6-first-person') {
+    const [dv, it] = await Promise.all([
+      import('../data/document-voice-v6.json'),
+      import('../data/inline-italics-v6.json'),
+    ]);
+    documentVoiceCache[pov] = dv.default as DocumentVoiceMap;
+    inlineItalicsCache[pov] = it.default as unknown as InlineItalicsMap;
+    return;
+  }
+
+  if (pov === 'v5-first-person') {
+    const [dv, it] = await Promise.all([
+      import('../data/document-voice-v5.json'),
+      import('../data/inline-italics-v5.json'),
+    ]);
+    documentVoiceCache[pov] = dv.default as DocumentVoiceMap;
+    inlineItalicsCache[pov] = it.default as unknown as InlineItalicsMap;
+    return;
+  }
+
+  if (pov === 'first-person') {
+    const dv = await import('../data/document-voice-first-person.json');
+    documentVoiceCache[pov] = dv.default as DocumentVoiceMap;
+  }
+};
 
 const THIRD_PERSON_DOCUMENT_VOICE_PARAGRAPHS: Record<number, number[]> = {
   4: [214],
@@ -61,29 +95,13 @@ const getDocumentVoiceEntry = (
   chapterId: number,
   index: number
 ): DocumentVoiceEntry | undefined => {
-  if (pov === 'v7-first-person-polished') {
-    return V7_POLISHED_DOCUMENT_VOICE[String(chapterId)]?.[String(index)];
+  if (pov === 'third-person') {
+    return THIRD_PERSON_DOCUMENT_VOICE_PARAGRAPHS[chapterId]?.includes(index)
+      ? true
+      : undefined;
   }
 
-  if (pov === 'v7-first-person') {
-    return V7_DOCUMENT_VOICE[String(chapterId)]?.[String(index)];
-  }
-
-  if (pov === 'v6-first-person') {
-    return V6_DOCUMENT_VOICE[String(chapterId)]?.[String(index)];
-  }
-
-  if (pov === 'v5-first-person') {
-    return V5_DOCUMENT_VOICE[String(chapterId)]?.[String(index)];
-  }
-
-  if (pov === 'first-person') {
-    return FIRST_PERSON_DOCUMENT_VOICE[String(chapterId)]?.[String(index)];
-  }
-
-  return THIRD_PERSON_DOCUMENT_VOICE_PARAGRAPHS[chapterId]?.includes(index)
-    ? true
-    : undefined;
+  return documentVoiceCache[pov]?.[String(chapterId)]?.[String(index)];
 };
 
 const splitInlineItalics = (
@@ -140,23 +158,8 @@ export const getDocumentVoiceSegments = (
   }
 
   if (!entry) {
-    if (pov === 'v7-first-person-polished') {
-      const italicRanges = V7_POLISHED_INLINE_ITALICS[String(chapterId)]?.[String(index)];
-      return splitInlineItalics(paragraph, italicRanges);
-    }
-    if (pov === 'v7-first-person') {
-      const italicRanges = V7_INLINE_ITALICS[String(chapterId)]?.[String(index)];
-      return splitInlineItalics(paragraph, italicRanges);
-    }
-    if (pov === 'v6-first-person') {
-      const italicRanges = V6_INLINE_ITALICS[String(chapterId)]?.[String(index)];
-      return splitInlineItalics(paragraph, italicRanges);
-    }
-    if (pov === 'v5-first-person') {
-      const italicRanges = V5_INLINE_ITALICS[String(chapterId)]?.[String(index)];
-      return splitInlineItalics(paragraph, italicRanges);
-    }
-    return [{ text: paragraph, isDocumentVoice: false }];
+    const italicRanges = inlineItalicsCache[pov]?.[String(chapterId)]?.[String(index)];
+    return splitInlineItalics(paragraph, italicRanges);
   }
 
   const segments: DocumentVoiceSegment[] = [];

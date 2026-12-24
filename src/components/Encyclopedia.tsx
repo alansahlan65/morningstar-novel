@@ -48,7 +48,7 @@ const portraitFileByEntryId: Record<string, readonly { file: string; label?: str
   ciri_imperial_circle: [{ file: 'ciri_imperial_circle.png' }],
   emhyr: [{ file: 'emhyr_var_emreis.png' }],
   jacob_helena: [
-    { file: 'jacob_morningstar.png', label: 'Jacob Morningstar' },
+    { file: 'jacob_morningstar.png', label: 'Jacob var Moorlen' },
     { file: 'helena_morningstar.png', label: 'Helena Morningstar' }
   ],
   zerrikanterment: [{ file: 'zerrikanterment.png' }],

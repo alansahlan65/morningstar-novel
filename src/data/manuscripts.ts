@@ -1,9 +1,4 @@
 import v7PolishedData from './manuscript-v7-polished.json';
-import v7Data from './manuscript-v7.json';
-import v6Data from './manuscript-v6.json';
-import v5Data from './manuscript-v5.json';
-import firstPersonData from './manuscript-first-person.json';
-import thirdPersonData from './manuscript-third-person.json';
 
 export type ManuscriptPov =
   | 'v7-first-person-polished'
@@ -43,11 +38,34 @@ export const MANUSCRIPT_OPTIONS: Array<{
   { value: 'third-person', label: 'Third Person' },
 ];
 
-export const MANUSCRIPTS: Record<ManuscriptPov, ManuscriptData> = {
+const VALID_POVS = new Set<string>(MANUSCRIPT_OPTIONS.map((opt) => opt.value));
+
+export const isValidManuscriptPov = (value: unknown): value is ManuscriptPov =>
+  typeof value === 'string' && VALID_POVS.has(value);
+
+const manuscriptCache: Partial<Record<ManuscriptPov, ManuscriptData>> = {
   'v7-first-person-polished': v7PolishedData as ManuscriptData,
-  'v7-first-person': v7Data as ManuscriptData,
-  'v6-first-person': v6Data as ManuscriptData,
-  'v5-first-person': v5Data as ManuscriptData,
-  'first-person': firstPersonData as ManuscriptData,
-  'third-person': thirdPersonData as ManuscriptData,
+};
+
+const manuscriptLoaders: Record<ManuscriptPov, () => Promise<{ default: unknown }>> = {
+  'v7-first-person-polished': async () => ({ default: v7PolishedData }),
+  'v7-first-person': () => import('./manuscript-v7.json'),
+  'v6-first-person': () => import('./manuscript-v6.json'),
+  'v5-first-person': () => import('./manuscript-v5.json'),
+  'first-person': () => import('./manuscript-first-person.json'),
+  'third-person': () => import('./manuscript-third-person.json'),
+};
+
+export const getCachedManuscript = (pov: ManuscriptPov): ManuscriptData | undefined =>
+  manuscriptCache[pov];
+
+export const loadManuscript = async (pov: ManuscriptPov): Promise<ManuscriptData> => {
+  const cached = manuscriptCache[pov];
+  if (cached) {
+    return cached;
+  }
+  const mod = await manuscriptLoaders[pov]();
+  const data = mod.default as ManuscriptData;
+  manuscriptCache[pov] = data;
+  return data;
 };
