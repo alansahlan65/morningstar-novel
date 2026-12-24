@@ -158,11 +158,11 @@ export const ReaderProvider: React.FC<{ children: React.ReactNode }> = ({ childr
         ...parsed,
       };
       const isValidPov = isValidManuscriptPov(merged.manuscriptPov);
-      if (!isValidPov || (parsed.settingsVersion ?? 0) < 6) {
+      if (!isValidPov || (parsed.settingsVersion ?? 0) < 7) {
         merged.manuscriptPov = DEFAULT_MANUSCRIPT_POV;
         localStorage.setItem(
           'morningstar-settings',
-          JSON.stringify({ ...merged, settingsVersion: 6 })
+          JSON.stringify({ ...merged, settingsVersion: 7 })
         );
       }
       return {
