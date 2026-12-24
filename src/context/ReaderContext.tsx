@@ -181,7 +181,7 @@ export const ReaderProvider: React.FC<{ children: React.ReactNode }> = ({ childr
 
   const activeManuscriptPov = settings.manuscriptPov;
   const [loadedManuscripts, setLoadedManuscripts] = useState<Partial<Record<ManuscriptPov, ManuscriptData>>>(() => {
-    const initial = getCachedManuscript(settings.manuscriptPov) ?? getCachedManuscript(DEFAULT_MANUSCRIPT_POV);
+    const initial = getCachedManuscript(settings.manuscriptPov);
     return initial ? { [settings.manuscriptPov]: initial } : {};
   });
 

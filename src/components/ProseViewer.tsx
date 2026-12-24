@@ -145,7 +145,7 @@ export const ProseViewer: React.FC = () => {
       // Scroll to top
       window.scrollTo(0, 0);
     }
-  }, [activeManuscriptPov, currentChapterId, pendingScrollTarget]);
+  }, [activeManuscript, activeManuscriptPov, currentChapterId, pendingScrollTarget]);
 
   // 3b. Handle explicit scene / direct paragraph jumps
   useEffect(() => {
