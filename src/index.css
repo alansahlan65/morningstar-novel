@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&family=Inter:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&family=Inter:wght@300;400;500;600;700&family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400..700&display=swap');
 
 :root {
   /* Common Accent Tokens (Crimson Restraint) */
@@ -23,6 +23,9 @@
 
   /* Fonts */
   --font-prose: 'EB Garamond', Georgia, serif;
+  --font-prose-literata: 'Literata', Georgia, serif;
+  --font-prose-garamond: 'EB Garamond', Georgia, serif;
+  --reader-prose-font: var(--font-prose-literata);
   --font-document: Garamond, 'EB Garamond', Georgia, serif;
   --font-ui: 'Inter', system-ui, -apple-system, sans-serif;
 
@@ -40,7 +43,7 @@
   --reader-max-width: 65ch;
   --reader-font-size: 1.125rem; /* 18px */
   --reader-line-height: 1.6;
-  --reader-text-align: justify;
+  --reader-text-align: left;
 }
 
 /* Theme Mappings */
@@ -202,16 +205,19 @@ select:focus-visible {
   width: 100%;
   margin: 0 auto;
   padding: 4rem 1.5rem;
-  font-family: var(--font-prose);
+  font-family: var(--reader-prose-font, var(--font-prose-literata));
   font-size: var(--reader-font-size);
   line-height: var(--reader-line-height);
   text-align: var(--reader-text-align);
+  font-optical-sizing: auto;
+  hyphens: auto;
+  -webkit-hyphens: auto;
 }
 
 /* Literary Formatting Rules */
 .prose-column p {
   margin-bottom: 0.75rem;
-  text-indent: 1.5rem;
+  text-indent: 0;
   white-space: pre-line;
 }
 

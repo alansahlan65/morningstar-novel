@@ -20,6 +20,7 @@ export interface Bookmark {
 export interface ReaderSettings {
   theme: 'dark' | 'light';
   manuscriptPov: ManuscriptPov;
+  proseFont: 'literata' | 'garamond';
   fontSize: '0.95rem' | '1.05rem' | '1.125rem' | '1.25rem' | '1.375rem';
   lineSpacing: '1.4' | '1.6' | '1.8';
   contentWidth: '55ch' | '65ch' | '75ch';
@@ -76,10 +77,11 @@ const ReaderContext = createContext<ReaderContextType | undefined>(undefined);
 const DEFAULT_SETTINGS: ReaderSettings = {
   theme: 'dark',
   manuscriptPov: DEFAULT_MANUSCRIPT_POV,
+  proseFont: 'literata',
   fontSize: '1.125rem',
   lineSpacing: '1.6',
   contentWidth: '65ch',
-  textAlign: 'justify',
+  textAlign: 'left',
   showExplicitScenes: false,
 };
 
@@ -158,16 +160,20 @@ export const ReaderProvider: React.FC<{ children: React.ReactNode }> = ({ childr
         ...parsed,
       };
       const isValidPov = isValidManuscriptPov(merged.manuscriptPov);
-      if (!isValidPov || (parsed.settingsVersion ?? 0) < 7) {
+      const isValidFont = merged.proseFont === 'literata' || merged.proseFont === 'garamond';
+      if (!isValidPov || !isValidFont || (parsed.settingsVersion ?? 0) < 8) {
         merged.manuscriptPov = DEFAULT_MANUSCRIPT_POV;
+        merged.proseFont = 'literata';
+        merged.textAlign = 'left';
         localStorage.setItem(
           'morningstar-settings',
-          JSON.stringify({ ...merged, settingsVersion: 7 })
+          JSON.stringify({ ...merged, settingsVersion: 8 })
         );
       }
       return {
         theme: merged.theme,
         manuscriptPov: merged.manuscriptPov,
+        proseFont: merged.proseFont,
         fontSize: merged.fontSize,
         lineSpacing: merged.lineSpacing,
         contentWidth: merged.contentWidth,
@@ -274,7 +280,7 @@ export const ReaderProvider: React.FC<{ children: React.ReactNode }> = ({ childr
       const next = { ...prev, [key]: value };
       localStorage.setItem(
         'morningstar-settings',
-        JSON.stringify({ ...next, settingsVersion: 6 })
+        JSON.stringify({ ...next, settingsVersion: 8 })
       );
       return next;
     });
@@ -295,6 +301,12 @@ export const ReaderProvider: React.FC<{ children: React.ReactNode }> = ({ childr
   useEffect(() => {
     const root = document.documentElement;
     root.setAttribute('data-theme', settings.theme);
+    root.style.setProperty(
+      '--reader-prose-font',
+      settings.proseFont === 'garamond'
+        ? 'var(--font-prose-garamond)'
+        : 'var(--font-prose-literata)'
+    );
     root.style.setProperty('--reader-font-size', settings.fontSize);
     root.style.setProperty('--reader-line-height', settings.lineSpacing);
     root.style.setProperty('--reader-max-width', settings.contentWidth);

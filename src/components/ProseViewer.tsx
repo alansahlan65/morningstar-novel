@@ -274,9 +274,9 @@ export const ProseViewer: React.FC = () => {
                 borderRadius: '4px',
                 transition: 'border-color 0.25s ease, background-color 0.25s ease',
                 userSelect: 'text',
-                marginBottom: '1.25rem',
-                paddingTop: '6px',
-                paddingBottom: '6px'
+                marginBottom: '0.85rem',
+                paddingTop: '3px',
+                paddingBottom: '3px'
               }}
             >
               {/* Actual text paragraph */}

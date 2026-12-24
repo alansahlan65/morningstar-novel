@@ -1,5 +1,5 @@
-import v7PolishedDocumentVoice from '../data/document-voice-v7-polished.json';
-import v7PolishedInlineItalics from '../data/inline-italics-v7-polished.json';
+import v8PolishedDocumentVoice from '../data/document-voice-v8-polished.json';
+import v8PolishedInlineItalics from '../data/inline-italics-v8-polished.json';
 import type { ManuscriptPov } from '../data/manuscripts';
 
 type DocumentVoiceEntry = true | string[];
@@ -13,18 +13,28 @@ export interface DocumentVoiceSegment {
 }
 
 const documentVoiceCache: Partial<Record<ManuscriptPov, DocumentVoiceMap>> = {
-  'v7-first-person-polished': v7PolishedDocumentVoice as DocumentVoiceMap,
+  'v8-first-person-polished': v8PolishedDocumentVoice as DocumentVoiceMap,
 };
 
 const inlineItalicsCache: Partial<Record<ManuscriptPov, InlineItalicsMap>> = {
-  'v7-first-person-polished': v7PolishedInlineItalics as unknown as InlineItalicsMap,
+  'v8-first-person-polished': v8PolishedInlineItalics as unknown as InlineItalicsMap,
 };
 
 export const loadDocumentVoiceData = async (pov: ManuscriptPov): Promise<void> => {
-  if (pov === 'v7-first-person-polished' || pov === 'third-person') {
+  if (pov === 'v8-first-person-polished' || pov === 'third-person') {
     return;
   }
   if (documentVoiceCache[pov]) {
+    return;
+  }
+
+  if (pov === 'v7-first-person-polished') {
+    const [dv, it] = await Promise.all([
+      import('../data/document-voice-v7-polished.json'),
+      import('../data/inline-italics-v7-polished.json'),
+    ]);
+    documentVoiceCache[pov] = dv.default as DocumentVoiceMap;
+    inlineItalicsCache[pov] = it.default as unknown as InlineItalicsMap;
     return;
   }
 

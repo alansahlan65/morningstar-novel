@@ -126,6 +126,19 @@ function auditVariant({
   return { fullParagraphs, partialParagraphs, sentenceSpans, italicSpans };
 }
 
+const v8PolishedResult = auditVariant({
+  name: "v8-first-person-polished",
+  manuscriptPath: "src/data/manuscript-v8-polished.json",
+  metadataPath: "src/data/document-voice-v8-polished.json",
+  italicsPath: "src/data/inline-italics-v8-polished.json",
+  expectedChapters: 42,
+  expectedFull: 93,
+  sampleAssertions: [
+    ["Notice of Bounty: Forty silver crowns upon proof of slaughter", "Part I bounty notice"],
+    ["THE LIVING CHAMBER.", "Part V LIVING CHAMBER extract"],
+  ],
+});
+
 const v7PolishedResult = auditVariant({
   name: "v7-first-person-polished",
   manuscriptPath: "src/data/manuscript-v7-polished.json",
@@ -151,8 +164,11 @@ const oldFpResult = auditVariant({
   ],
 });
 
-if (!/--font-prose:\s*'EB Garamond'/.test(css)) {
-  throw new Error("Default manuscript prose font is not EB Garamond");
+if (!/--font-prose-literata:\s*'Literata'/.test(css)) {
+  throw new Error("Screen-friendly Literata prose font token is missing");
+}
+if (!/--font-prose-garamond:\s*'EB Garamond'/.test(css)) {
+  throw new Error("EB Garamond prose font option token is missing");
 }
 if (!/--font-document:\s*Garamond,/.test(css)) {
   throw new Error("Document voice font does not prefer Garamond");
@@ -176,5 +192,5 @@ if (!/\.prose-column p\s*\{[^}]*white-space:\s*pre-line/s.test(css)) {
 }
 
 console.log(
-  `document_voice_app_audit=pass v7_full=${v7PolishedResult.fullParagraphs} v7_italics=${v7PolishedResult.italicSpans} old_fp_full=${oldFpResult.fullParagraphs}`
+  `document_voice_app_audit=pass v8_full=${v8PolishedResult.fullParagraphs} v8_italics=${v8PolishedResult.italicSpans} v7_full=${v7PolishedResult.fullParagraphs} v7_italics=${v7PolishedResult.italicSpans} old_fp_full=${oldFpResult.fullParagraphs}`
 );

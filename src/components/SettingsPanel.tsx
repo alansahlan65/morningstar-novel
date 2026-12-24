@@ -14,6 +14,11 @@ export const SettingsPanel: React.FC<{ isFullWidth?: boolean }> = ({ isFullWidth
     { value: 'light', label: 'Light Mode', icon: <Sun className="w-4 h-4" /> },
   ];
 
+  const proseFonts: { value: ReaderSettings['proseFont']; label: string; family: string }[] = [
+    { value: 'literata', label: 'Literata (Default)', family: 'var(--font-prose-literata)' },
+    { value: 'garamond', label: 'EB Garamond', family: 'var(--font-prose-garamond)' },
+  ];
+
   const fontSizes: { value: ReaderSettings['fontSize']; label: string }[] = [
     { value: '0.95rem', label: 'Small' },
     { value: '1.05rem', label: 'Medium' },
@@ -120,6 +125,37 @@ export const SettingsPanel: React.FC<{ isFullWidth?: boolean }> = ({ isFullWidth
             >
               {t.icon}
               {t.label}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {/* Prose Font Selection */}
+      <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
+        <span style={{ display: 'flex', alignItems: 'center', gap: '0.35rem', fontSize: '0.75rem', fontWeight: 600, textTransform: 'uppercase', color: 'var(--reader-muted-color)', letterSpacing: '0.05rem' }}>
+          <Type className="w-3.5 h-3.5" /> Reading Font
+        </span>
+        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.5rem' }}>
+          {proseFonts.map((font) => (
+            <button
+              key={font.value}
+              onClick={() => updateSetting('proseFont', font.value)}
+              className="btn-transition"
+              aria-pressed={settings.proseFont === font.value}
+              style={{
+                padding: '0.55rem 0.5rem',
+                fontSize: '0.8rem',
+                border: '1px solid',
+                borderColor: settings.proseFont === font.value ? 'var(--color-crimson)' : 'var(--reader-border-color)',
+                backgroundColor: settings.proseFont === font.value ? 'var(--color-crimson-dim)' : 'transparent',
+                color: settings.proseFont === font.value ? 'var(--color-crimson)' : 'var(--reader-color)',
+                borderRadius: '6px',
+                cursor: 'pointer',
+                fontFamily: font.family,
+                fontWeight: settings.proseFont === font.value ? 600 : 400
+              }}
+            >
+              {font.label}
             </button>
           ))}
         </div>
