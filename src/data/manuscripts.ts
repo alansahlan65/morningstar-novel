@@ -2,9 +2,6 @@ import v7PolishedData from './manuscript-v7-polished.json';
 
 export type ManuscriptPov =
   | 'v7-first-person-polished'
-  | 'v7-first-person'
-  | 'v6-first-person'
-  | 'v5-first-person'
   | 'first-person'
   | 'third-person';
 
@@ -30,10 +27,7 @@ export const MANUSCRIPT_OPTIONS: Array<{
   value: ManuscriptPov;
   label: string;
 }> = [
-  { value: 'v7-first-person-polished', label: 'V7 First Person Polished (Default)' },
-  { value: 'v7-first-person', label: 'V7 First Person' },
-  { value: 'v6-first-person', label: 'V6 First Person' },
-  { value: 'v5-first-person', label: 'V5 First Person' },
+  { value: 'v7-first-person-polished', label: 'V7 (Default)' },
   { value: 'first-person', label: 'Old First Person' },
   { value: 'third-person', label: 'Third Person' },
 ];
@@ -49,9 +43,6 @@ const manuscriptCache: Partial<Record<ManuscriptPov, ManuscriptData>> = {
 
 const manuscriptLoaders: Record<ManuscriptPov, () => Promise<{ default: unknown }>> = {
   'v7-first-person-polished': async () => ({ default: v7PolishedData }),
-  'v7-first-person': () => import('./manuscript-v7.json'),
-  'v6-first-person': () => import('./manuscript-v6.json'),
-  'v5-first-person': () => import('./manuscript-v5.json'),
   'first-person': () => import('./manuscript-first-person.json'),
   'third-person': () => import('./manuscript-third-person.json'),
 };

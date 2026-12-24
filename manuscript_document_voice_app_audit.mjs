@@ -139,45 +139,6 @@ const v7PolishedResult = auditVariant({
   ],
 });
 
-const v7Result = auditVariant({
-  name: "v7-first-person",
-  manuscriptPath: "src/data/manuscript-v7.json",
-  metadataPath: "src/data/document-voice-v7.json",
-  italicsPath: "src/data/inline-italics-v7.json",
-  expectedChapters: 42,
-  expectedFull: 93,
-  sampleAssertions: [
-    ["Notice of Bounty: Forty silver crowns upon proof of slaughter", "Part I bounty notice"],
-    ["THE LIVING CHAMBER.", "Part V LIVING CHAMBER extract"],
-  ],
-});
-
-const v6Result = auditVariant({
-  name: "v6-first-person",
-  manuscriptPath: "src/data/manuscript-v6.json",
-  metadataPath: "src/data/document-voice-v6.json",
-  italicsPath: "src/data/inline-italics-v6.json",
-  expectedChapters: 42,
-  expectedFull: 223,
-  sampleAssertions: [
-    ["Preliminary Field Return, Office of the Senior Examiner", "Part I field report"],
-    ["LIVING CHAMBER: REJECTED.", "Part V LIVING CHAMBER report"],
-  ],
-});
-
-const v5Result = auditVariant({
-  name: "v5-first-person",
-  manuscriptPath: "src/data/manuscript-v5.json",
-  metadataPath: "src/data/document-voice-v5.json",
-  italicsPath: "src/data/inline-italics-v5.json",
-  expectedChapters: 42,
-  expectedFull: 223,
-  sampleAssertions: [
-    ["Preliminary Field Return, Office of the Senior Examiner", "Part I field report"],
-    ["LIVING CHAMBER: REJECTED.", "Part V LIVING CHAMBER report"],
-  ],
-});
-
 const oldFpResult = auditVariant({
   name: "first-person",
   manuscriptPath: "src/data/manuscript-first-person.json",
@@ -215,5 +176,5 @@ if (!/\.prose-column p\s*\{[^}]*white-space:\s*pre-line/s.test(css)) {
 }
 
 console.log(
-  `document_voice_app_audit=pass v7p_full=${v7PolishedResult.fullParagraphs} v7p_italics=${v7PolishedResult.italicSpans} v7_full=${v7Result.fullParagraphs} v7_italics=${v7Result.italicSpans} v6_full=${v6Result.fullParagraphs} v6_italics=${v6Result.italicSpans} v5_full=${v5Result.fullParagraphs} v5_italics=${v5Result.italicSpans} old_fp_full=${oldFpResult.fullParagraphs}`
+  `document_voice_app_audit=pass v7_full=${v7PolishedResult.fullParagraphs} v7_italics=${v7PolishedResult.italicSpans} old_fp_full=${oldFpResult.fullParagraphs}`
 );

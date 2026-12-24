@@ -234,12 +234,12 @@ if __name__ == "__main__":
     parser.add_argument(
         "doc_dir",
         nargs="?",
-        default=os.path.join(root, "Rewritten Manuscript"),
+        default=os.path.join(root, "Rewritten Manuscript", "V7 Polished"),
     )
     parser.add_argument(
         "output_path",
         nargs="?",
-        default=os.path.join(root, "src", "data", "manuscript-v5.json"),
+        default=os.path.join(root, "src", "data", "manuscript-v7-polished.json"),
     )
     arguments = parser.parse_args()
     build_manuscript(arguments.doc_dir, arguments.output_path)

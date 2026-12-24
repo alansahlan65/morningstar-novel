@@ -28,36 +28,6 @@ export const loadDocumentVoiceData = async (pov: ManuscriptPov): Promise<void> =
     return;
   }
 
-  if (pov === 'v7-first-person') {
-    const [dv, it] = await Promise.all([
-      import('../data/document-voice-v7.json'),
-      import('../data/inline-italics-v7.json'),
-    ]);
-    documentVoiceCache[pov] = dv.default as DocumentVoiceMap;
-    inlineItalicsCache[pov] = it.default as unknown as InlineItalicsMap;
-    return;
-  }
-
-  if (pov === 'v6-first-person') {
-    const [dv, it] = await Promise.all([
-      import('../data/document-voice-v6.json'),
-      import('../data/inline-italics-v6.json'),
-    ]);
-    documentVoiceCache[pov] = dv.default as DocumentVoiceMap;
-    inlineItalicsCache[pov] = it.default as unknown as InlineItalicsMap;
-    return;
-  }
-
-  if (pov === 'v5-first-person') {
-    const [dv, it] = await Promise.all([
-      import('../data/document-voice-v5.json'),
-      import('../data/inline-italics-v5.json'),
-    ]);
-    documentVoiceCache[pov] = dv.default as DocumentVoiceMap;
-    inlineItalicsCache[pov] = it.default as unknown as InlineItalicsMap;
-    return;
-  }
-
   if (pov === 'first-person') {
     const dv = await import('../data/document-voice-first-person.json');
     documentVoiceCache[pov] = dv.default as DocumentVoiceMap;

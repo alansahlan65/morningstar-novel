@@ -212,7 +212,7 @@ def main():
     parser = argparse.ArgumentParser(description="Generate document-voice and inline italic metadata.")
     parser.add_argument(
         "--variant",
-        choices=["v7-polished", "v7", "v6", "v5", "first-person"],
+        choices=["v7-polished", "first-person"],
         default="v7-polished",
         help="Manuscript variant to generate metadata for (default: v7-polished).",
     )
@@ -224,27 +224,6 @@ def main():
             ROOT / "Enhanced First Person Manuscript - Use",
             ROOT / "src/data/document-voice-first-person.json",
             italics_output_path=None,
-        )
-    elif args.variant == "v5":
-        generate_metadata(
-            MANUSCRIPT_PATH,
-            REVIEWED_DIR,
-            OUTPUT_PATH,
-            italics_output_path=ITALICS_OUTPUT_PATH,
-        )
-    elif args.variant == "v6":
-        generate_metadata(
-            ROOT / "src/data/manuscript-v6.json",
-            ROOT / "Rewritten Manuscript/V6",
-            ROOT / "src/data/document-voice-v6.json",
-            italics_output_path=ROOT / "src/data/inline-italics-v6.json",
-        )
-    elif args.variant == "v7":
-        generate_metadata(
-            ROOT / "src/data/manuscript-v7.json",
-            ROOT / "Rewritten Manuscript/V7",
-            ROOT / "src/data/document-voice-v7.json",
-            italics_output_path=ROOT / "src/data/inline-italics-v7.json",
         )
     else:
         generate_metadata(
