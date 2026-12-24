@@ -9,21 +9,21 @@
         "School of the Wolf",
         "House Morningstar"
       ],
-      "description": "A 23-year-old Witcher of the School of the Wolf. Raised in secrecy at Kaer Morhen by Vesemir and Geralt, Jack carries crimson slit-pupil eyes, peak reflexes, and a guarded human warmth.",
-      "details": "Jack wears a visible silver Wolf School medallion outside his gambeson and a hidden black five-point barbed-star amulet bare against his sternum. He rides with his stubborn bay gelding, Buck, fighting as a pragmatic, observant tactician who distrusts grand titles.",
+      "description": "A 23-year-old Witcher of the School of the Wolf raised in secrecy by Vesemir and Geralt, marked by crimson slit-pupil eyes, salvaged partial mutagens, and a guarded human warmth.",
+      "details": "Wears a visible silver Wolf School medallion outside his gambeson and Helena's hidden black five-point barbed-star amulet bare against his sternum. Unlike Geralt's ninety-year classical economy, Jack fights with an athletic, improvisational cramped-room freestyle (chains, lime barrels, salt caltrops, burning logs, bolted chairs) that breaks feral when cornered or when crimson heat bleeds through his scarred left palm. Because Vesemir pieced his Trials together at twelve from salvaged Kaer Morhen cellar stores, Witcher potions kick harder through his blood and every major scar reshapes his stance, from cold-numb left outer fingers earned at Broken Crown to a caustic quicklime shin burn from the ruined tannery.",
       "revealChapter": 1,
       "spoilerLevel": "open"
     },
     {
       "id": "buck",
       "name": "Buck",
-      "title": "Jack's horse",
+      "title": "Jack's Gelding",
       "type": "Character",
       "factions": [
         "Independent"
       ],
-      "description": "Jack's stubborn, perceptive horse. Buck often senses danger before people are willing to name it.",
-      "details": "Buck is not comic furniture; he is part of the novel's witness system. His refusals, shying, and grudging loyalty externalize the road's pressure on Jack.",
+      "description": "Jack's stubborn, razor-perceptive bay gelding who distrusts strangers, border cherubs, Chancery wax, and almost every rider except Jack.",
+      "details": "Far more than road furniture, Buck acts as a living barometer for pressure along the Path. He chews up Sorel Veyrane's wax-sealed summons, strips Malva's Toussaint rosemary hedge, snaps at Lambert's sleeve at Kaer Morhen, and holds his ground without bolting beneath a dragon's shadow from Velen's mud all the way across the Korath Frying Pan.",
       "revealChapter": 1,
       "spoilerLevel": "open"
     },
@@ -35,8 +35,8 @@
       "factions": [
         "Devenford"
       ],
-      "description": "A brisk, unsentimental Devenford healer whose clinical competence hides aching exhaustion and quiet courage.",
-      "details": "Mara stitches Jack up and becomes his first earned human anchor on the Path before Sorel Veyrane's clerks seize her clinic notes, forcing her to relocate and rebuild on honest terms.",
+      "description": "A brisk, unsentimental Devenford healer working above the cooper's stave-yard whose clinical grit hides deep exhaustion and quiet defiance.",
+      "details": "Mara stitches Jack's thigh and shoulder without flinching at his crimson eyes and becomes his first earned human anchor on the Path. When Black Ink clerks strip her municipal license and seize her patient rolls to punish her for treating him, she refuses to alter her records, relocating on honest terms and supplying the signed ledger that later helps indict Sorel Veyrane in Vizima.",
       "revealChapter": 2,
       "spoilerLevel": "open"
     },
@@ -48,8 +48,8 @@
       "factions": [
         "School of the Wolf"
       ],
-      "description": "Legendary Witcher who successfully stopped the Wild Hunt and helped Ciri defeat the White Frost. He has retired from the Path and resides in Toussaint at the Corvo Bianco vineyard, seeking peace away from royal courts and mage politics.",
-      "details": "Geralt acted as Jack's mentor and guardian, keeping his training hidden from even his closest friends, including Yennefer and Ciri. Despite his retirement, Geralt stands by Jack when the shadow network of 'Black Ink' begins hunting the young witcher.",
+      "description": "Legendary Wolf School witcher retired at the Corvo Bianco vineyard in Toussaint after the Wild Hunt and the White Frost, drawn back onto the road when Black Ink hunts his hidden ward.",
+      "details": "Helped Vesemir raise Jack off every northern roll, keeping the boy hidden even from Yennefer and Ciri to shield him from Lodge and imperial eyes. Geralt speaks in gruff practical acts: giving Jack a boiled-deerhide cut half-glove to keep hilt metal off his blistered palm, exposing Jack's dangerous half-second crimson pause during their vineyard spar, fighting one-handed through a Novigrad crossbow wound, and standing shoulder-to-shoulder with Jack across the blood-slick stairs of Elskerdeg Pass.",
       "revealChapter": 4,
       "spoilerLevel": "open"
     },
@@ -59,10 +59,11 @@
       "title": "Black Ink Strategic Architect",
       "type": "Character",
       "factions": [
-        "Black Ink"
+        "Black Ink",
+        "Nilfgaardian Empire"
       ],
-      "description": "The institutional antagonist and strategic architect of the Black Ink network. He views magical anomalies and Elder Bloodlines as administrative hazards that must be classified, owned, and contained.",
-      "details": "Sorel is not a traditional monster or wizard; he is a bureaucrat of classification. He orchestrates the legal and military attempts to capture Jack, arguing that safety demands absolute structural containment.",
+      "description": "Senior Examiner of the Nilfgaardian Crown Chancery and architect of the Black Ink surveillance net, who treats anomalous bloodlines as administrative hazards to be classified and contained.",
+      "details": "Sorel is terrifying because he is sincere. Beneath his spotless left cuff hides a twenty-year-old crescent burn scar earned trying to pull a red-hot barn bolt bare-handed while panicking villagers burned six ergot-sick households alive. With six aligned quills and cold legal precision, he wages a war of counterfeit ballads, seized clinic ledgers, and provisional writs rather than loud armies, convinced that only strict custody keeps the roof from catching fire.",
       "revealChapter": 5,
       "spoilerLevel": "open"
     },
@@ -72,10 +73,11 @@
       "title": "Former Devenford Scrivener",
       "type": "Character",
       "factions": [
+        "Devenford",
         "Black Ink (Defector)"
       ],
-      "description": "A nervous, ink-stained junior clerk in a worn brown coat who hides unedited war-widow drafts under his floorboards.",
-      "details": "Rian's small, stubborn courage proves that administrative tyranny can be broken from inside its own paper trail.",
+      "description": "A nervous, ink-stained junior district copyist in a worn brown coat who hides unedited war-widow drafts beneath his floorboards and tips Jack off to Black Ink's couriers.",
+      "details": "Rian carries a penknife instead of steel, yet his stubborn honesty breaks Sorel Veyrane's administrative wall from the inside. He risks flight through a Devenford alley, leaves prearranged tallow chalk warnings beneath rain barrels so Jack avoids watched river crossings, and carries Mara's clinic ledger and his original floorboard drafts straight into the Vizima Lower Chancery.",
       "revealChapter": 2,
       "spoilerLevel": "open"
     },
@@ -86,10 +88,11 @@
       "type": "Character",
       "factions": [
         "Nilfgaardian Empire",
-        "Elder Blood"
+        "Elder Blood",
+        "School of the Wolf"
       ],
-      "description": "The 21-year-old heiress to the Nilfgaardian throne and daughter of Elder Blood. After defeating the White Frost, Ciri made the bittersweet choice to sacrifice her freedom as a witcher to take her place as Emhyr's successor, seeking to stabilize the continent.",
-      "details": "Ciri was kept unaware of Jack's existence during her childhood at Kaer Morhen due to the danger surrounding his mutations. When they finally meet, she recognizes the intense weight Jack carries, and her political standing becomes both a weapon and a vulnerability in the conflict.",
+      "description": "The 21-year-old heiress to the Nilfgaardian throne and Lady of Space and Time, walking a razor edge between imperial court politics and the Witcher steel at her hip.",
+      "details": "Kept unaware of Jack during her Kaer Morhen childhood, Ciri refuses to let Geralt, Yennefer, or Vizima's committees manage her loyalties behind closed doors. Armed with Zireael and fierce tactical honesty, she demands 'no locked rooms' between herself, Yennefer, and Jack, fights beside him through the ruined tannery, The Velvet Hart, Faithel's hearth, and Elskerdeg Pass, and ultimately burns her own discretionary frontier seal in open court to dismantle Black Ink.",
       "revealChapter": 6,
       "spoilerLevel": "open"
     },
@@ -100,23 +103,24 @@
       "type": "Character",
       "factions": [
         "Lodge of Sorceresses",
-        "Kovir Council"
+        "Kovir Council",
+        "Corvo Bianco"
       ],
-      "description": "A legendary and compassionate sorceress who lives with Geralt at Corvo Bianco, serving as Ciri's fiercely protective big sister and a key investigator of Black Ink's courier nets.",
-      "details": "Triss combines Kovir-honed administrative sharpness with stubborn practical kindness, treating Jack as family rather than a specimen.",
+      "description": "Renowned sorceress sharing Corvo Bianco with Geralt, pairing Kovir-honed administrative sharpness with fierce, practical compassion.",
+      "details": "Treats Jack as family rather than a magical specimen from his first morning at Corvo Bianco. Triss traces Black Ink's wax seals and courier ledgers, stitches Jack and Geralt under fire from Toussaint to Novigrad, Faithel, and Dravik, and anchors golden defensive wards and binding chains across the siege walls of Elskerdeg Pass.",
       "revealChapter": 6,
       "spoilerLevel": "open"
     },
     {
       "id": "ilyra",
       "name": "Ilyra Sarn",
-      "title": "Imperial adviser and cipher-worker",
+      "title": "Imperial Adviser and Cipher-Worker",
       "type": "Character",
       "factions": [
         "Nilfgaardian Empire"
       ],
-      "description": "A precise imperial intelligence figure attached to Ciri's political world. She translates affection, risk, and succession into the language of state survival.",
-      "details": "Ilyra is one of the reasons Ciri's personal choices become politically legible. Her memoranda make intimacy dangerous because courts can read it as leverage.",
+      "description": "A sharp, unsentimental Nilfgaardian intelligence officer attached to Ciri's household who translates personal affection into court survival.",
+      "details": "Moves along muddy border tracks disguised as an orchard wife carrying beeswax-sealed warnings tucked inside yellow pears. Ilyra never romanticizes power, warning Ciri bluntly when Privy Chancery committees turn her northern rides into a succession fault line, before assembling the eighteen signed record amendments that corner Sorel Veyrane before the Vizima bench.",
       "revealChapter": 7,
       "spoilerLevel": "open"
     },
@@ -128,8 +132,8 @@
       "factions": [
         "Lodge of Sorceresses"
       ],
-      "description": "Geralt's longtime love and Ciri's adoptive mother. A fiercely independent and brilliant sorceress who investigates magical dead zones and draconic seals.",
-      "details": "Yennefer is the first to analyze the administrative diagrams of the 'vessel-prison' (Living Chamber). She reacts with deep maternal anger to the institutional cruelty that seeks to convert Jack's body into a containment device.",
+      "description": "Formidable sorceress, Geralt's longtime love, and Ciri's adoptive mother, whose razor intelligence and maternal fury dismantle Black Ink's arcane traps.",
+      "details": "Yennefer is the first to decode the Chancery's 'Living Chamber' vessel-prison diagrams, reacting with cold rage to any institution that turns a child into a lock. She frost-shatters sympathetic lures at the orchard farmhouse and The Velvet Hart, clears storm-soaked yards with violet lightning, lays bare every secret with Ciri without armor, and grounds draconic storm-fire with blistered palms at Elskerdeg Pass.",
       "revealChapter": 8,
       "spoilerLevel": "open"
     },
@@ -139,10 +143,11 @@
       "title": "Veteran Merchant",
       "type": "Character",
       "factions": [
-        "Novigrad Merchants"
+        "Novigrad Merchants",
+        "Mahakam"
       ],
-      "description": "A veteran dwarf soldier and merchant who assists in Novigrad by tracing material ledger trails, counterfeit wax seals, and dockside shipments for the group.",
-      "details": "Zoltan's streetwise competence provides practical evidence. He uncovers the financial and logistical pipelines tracking Jack across Velen and Novigrad.",
+      "description": "Seasoned Mahakaman dwarf soldier, merchant, and steadfast friend whose ledger skills and notched axe anchor the Novigrad and Vengerberg chapters.",
+      "details": "Unimpressed by sorceress politics or post-war harbor tolls, Zoltan tracks counterfeit wax stamps, brothel linen contracts, and iron-banded freight receipts straight to Black Ink's vaults. He bonds directly with Jack over harsh Mahakaman shag, rye crusts, and street brawls, leading Novigrad dockers at St. Luthar's Square and standing watch with his spade when Jacob and Helena are finally laid to rest.",
       "revealChapter": 9,
       "spoilerLevel": "open"
     },
@@ -154,21 +159,21 @@
       "factions": [
         "The Chameleon"
       ],
-      "description": "The continent's most famous bard and close companion to Geralt. He runs 'The Chameleon' cabaret house in Novigrad, using his network to filter gossip and rumors.",
-      "details": "Dandelion uncovers songs and broadsheets describing a red-eyed witcher, recognizing that the prose is too polished to be natural folk songs, signaling an intentional disinformation campaign.",
+      "description": "The Continent's most famous bard and proprietor of The Chameleon cabaret in Novigrad, whose ear for meter exposes Chancery propaganda before steel is drawn.",
+      "details": "Beneath the plum velvet and theatrical swagger lies a sharp, loyal operator. Dandelion immediately clocks that the 'Crimson Wolf' taproom songs are too rhythmically polished to be genuine folk ballads, wages a counter-song war with Priscilla after printer Pavo Lutt's shop is smashed, and walks straight into Brother Cazren's hostile soup-kettle crowd to break the preacher's cadence.",
       "revealChapter": 9,
       "spoilerLevel": "open"
     },
     {
       "id": "priscilla",
       "name": "Priscilla",
-      "title": "Poet and performer",
+      "title": "Poet and Performer",
       "type": "Character",
       "factions": [
         "The Chameleon"
       ],
-      "description": "A gifted poet and Dandelion's sharpest counterweight. She understands how songs can protect, distort, or weaponize memory.",
-      "details": "Priscilla helps separate useful rumor from manufactured myth, especially when the Crimson Wolf stories begin moving faster than fact.",
+      "description": "A razor-sharp poet, songwriter, and Dandelion's steadiest counterweight, fluent in how broadsheets and street rhymes can protect or condemn a name.",
+      "details": "Priscilla turns Black Ink's solemn slogans into dockside mockery chalked under bailiff bills, marches Oxenfurt students into St. Luthar's Square with fourteen sworn witness marks to outflank Clerk Merrow, and notices immediately that Jack reads a room differently from Geralt, watching who gets trampled when benches tip rather than just the sword hands.",
       "revealChapter": 9,
       "spoilerLevel": "open"
     },
@@ -180,35 +185,49 @@
       "factions": [
         "Lodge of Sorceresses"
       ],
-      "description": "A clever, provocative, and diagnostic sorceress who travels with Lambert. She assists when old Kaer Morhen secrets and mutagen archives are reopened.",
-      "details": "Keira provides analysis on Vesemir's laboratory logs, helping trace what exactly was done to Jack's blood during his trials.",
+      "description": "Clever, sharp-tongued diagnostic sorceress traveling with Lambert who assists when Kaer Morhen's sealed mutagen laboratories are forced open.",
+      "details": "Grumbles over vitriol holes in her silver-fox cloak hem while stitching Lambert's flank and dissecting Vesemir's old laboratory notes. Keira proves that Jack's salvaged childhood mutations were an emergency containment brace, drives white fire through Hound 17's eye in the cellar breach, and stays behind with Eskel and Lambert to burn decoy rolls.",
       "revealChapter": 12,
       "spoilerLevel": "open"
     },
     {
       "id": "lambert",
       "name": "Lambert",
-      "title": "Wolf School witcher",
+      "title": "Wolf School Witcher",
       "type": "Character",
       "factions": [
         "School of the Wolf"
       ],
-      "description": "A harsh, funny, loyal witcher whose barbs often hide accurate fear. He enters through Kaer Morhen's reopened wounds.",
-      "details": "Lambert's presence keeps the old Wolf School dynamic from becoming too solemn. His relationship with Keira adds tension without turning the story into romantic convenience.",
+      "description": "Bitter, hilarious, fiercely loyal Wolf School witcher whose sharp tongue hides a protective instinct toward the younger strays of Kaer Morhen.",
+      "details": "Takes a slashed tunic fighting Black Ink's cellar raiders alongside Jack and keeps the old keep from drowning in solemnity. Before Jack rides west to Novigrad, Lambert drops his smirk for two honest seconds to praise Jack's dirty chair-kick against Hound 17 and warn him not to turn into Geralt's quiet shadow while he still has teeth at twenty-three.",
       "revealChapter": 12,
       "spoilerLevel": "open"
     },
     {
       "id": "eskel",
       "name": "Eskel",
-      "title": "Wolf School witcher",
+      "title": "Wolf School Witcher",
       "type": "Character",
       "factions": [
         "School of the Wolf"
       ],
-      "description": "A steady Wolf School survivor whose calm gives weight to the Kaer Morhen investigation.",
-      "details": "Eskel functions as a quiet witness to what Vesemir hid and what Geralt still carries. His restraint makes the old keep feel lived-in rather than merely remembered.",
+      "description": "Calm, deeply scarred Wolf School survivor whose quiet restraint anchors the Kaer Morhen investigation and grounds Vesemir's memory.",
+      "details": "Eskel measures actions instead of speeches. He backs Jack in the old lab breach, pins the fleeing postern thief after Jack slams the gate with Aard, and quietly presses a small horn tin of Vesemir's winter tendon-tallow into Jack's hand before he rides into the snow.",
       "revealChapter": 12,
+      "spoilerLevel": "open"
+    },
+    {
+      "id": "merrow",
+      "name": "Clerk Merrow",
+      "title": "Black Ink Field Clerk",
+      "type": "Character",
+      "factions": [
+        "Black Ink",
+        "Nilfgaardian Empire"
+      ],
+      "description": "An immaculate, soft-spoken Nilfgaardian Chancery field officer wearing starched white cuffs over a burnished breastplate, whose mild politeness masks chilling indifference.",
+      "details": "Commands the St. Luthar's Square trap in Novigrad where a baited draconid erupts beneath a boy's chestnut barrow, calmly filing a ten-year-old's blistered shin under Form Four without breaking his civil-servant smile. Later relays Temerian field dispatches to Sorel Veyrane in Vengerberg, illustrating how administrative tyranny operates without ever needing to feel personal hatred.",
+      "revealChapter": 15,
       "spoilerLevel": "open"
     },
     {
@@ -217,36 +236,37 @@
       "title": "Faithel Custodian",
       "type": "Character",
       "factions": [
-        "The Faithel"
+        "The Faithel",
+        "Zerrikania"
       ],
-      "description": "A scarred custodian of the Faithel bearing branching pale burn scars from collar to jaw and an ash-white streak in her black hair.",
-      "details": "Helena Morningstar's former protector and comrade who carried infant Jack from the burned border house twenty-three years ago and speaks Northern with a spare, deliberate second-tongue cadence.",
+      "description": "A scarred Zerrikanian custodian bearing branching burn marks from collarbone to jaw and an ash-white streak above her temple, speaking Northern in a spare, deliberate cadence.",
+      "details": "Helena Morningstar's sworn protector who crawled through a burning hearth flue twenty-three years ago with infant Jack against her chest, taking a red-hot oak iron strap across her jaw so his skin would not burn. Asha remembers the dead by ordinary habits rather than monuments, fights silently with a curved hip knife, and pays an irreversible price holding the Faithel repair chant during the siege of Elskerdeg Pass.",
       "revealChapter": 16,
       "spoilerLevel": "open"
     },
     {
       "id": "vharakthul",
       "name": "Vharakthul (The Obsidian Crown)",
-      "title": "Black Entity of Erasure",
+      "title": "Ancient Black Dragon of Erasure",
       "type": "Character",
       "factions": [
         "Obsidian Crown"
       ],
-      "description": "An ancient, dark draconic presence representing absolute hierarchy and dominion through erasure. It seeks to break Jack's seal to return and consume the continent.",
-      "details": "Vharakthul represents structural decay and absolute authority. Its influence makes even stone and water run cold, threatening to consume Jack's body if the containment fails.",
+      "description": "A primordial black draconic presence of dominion and erasure bound for centuries behind the five channels of Korath and the eastern Faithel anchors.",
+      "details": "Vharakthul does not hunger merely for flesh; it feeds on surrendered will, administrative erasure, and coerced hierarchy. Through Brother Cazren's singing-rods and Black Ink's clove-laced lures, it learns the grammar of northern writs and even Faithel repair medicine, turning basalt, glass, and fire against Elskerdeg Pass until only a deliberate Living Chamber reckoning can lock it away.",
       "revealChapter": 16,
       "spoilerLevel": "open"
     },
     {
       "id": "ciri_imperial_circle",
       "name": "Ciri's Imperial Circle",
-      "title": "Court pressure around the empress-elect",
+      "title": "Court Pressure Around the Empress-Elect",
       "type": "Character",
       "factions": [
         "Nilfgaardian Empire"
       ],
-      "description": "The advisers, couriers, committees, and observers who turn Ciri's private loyalties into imperial risk.",
-      "details": "This circle is less a single villain than a pressure field. It makes Ciri's affection for Jack matter politically before either of them can decide what it means personally.",
+      "description": "The Vizima Privy Chancery committees, Quartermaster-General, and noble ministers such as Var Attre who treat Ciri's private loyalties as state leverage.",
+      "details": "More pressure field than single rival, this circle files formal inquiries branding Ciri's northern rides with an unregistered witcher as 'unbounded attachment compromising the succession.' Their quiet paperwork forces Ciri to decide what parts of imperial authority are worth keeping and which must be burned in daylight.",
       "revealChapter": 18,
       "spoilerLevel": "open"
     },
@@ -258,8 +278,8 @@
       "factions": [
         "Nilfgaardian Empire"
       ],
-      "description": "Ciri's father and the imperial force behind much of the political pressure surrounding her future.",
-      "details": "Emhyr is not physically central, but his state apparatus shapes the stakes. Ciri's movement toward the throne turns Jack's survival into a matter of imperial vulnerability.",
+      "description": "The White Flame Dancing on the Graves of His Foes and Ciri's biological father, whose distant imperial apparatus frames the stakes of Ciri's succession.",
+      "details": "Emhyr never rides onto the northern mud himself, yet his shadow governs every seal and council writ. He pens a blunt personal warning delivered to Ciri inside Ilyra's yellow pear rather than issuing an order she would defy, and stands back coldly when she uses Sorel Veyrane's own ordinances to ruin his Senior Examiner in open court.",
       "revealChapter": 18,
       "spoilerLevel": "open"
     },
@@ -272,8 +292,8 @@
         "House Morningstar",
         "The Faithel"
       ],
-      "description": "Jack's biological parents: Jacob var Moorlen, a Nilfgaardian shield-man who carried a plain thumb-notched short sword, and Helena Morningstar, a Faithel keeper of the eastern seal.",
-      "details": "Twenty-three years before the novel begins, Jacob died holding the outer stair while Helena sealed the first breach with her life, leaving Jack her barbed-star amulet, daylight clasp, pale blue hair ribbon, and a crooked defiant lullaby.",
+      "description": "Jacob var Moorlen, a plain Nilfgaardian infantry shield-man, and Helena Morningstar, a Zerrikanian Faithel keeper who chose love and an ordinary hearth over eastern duty.",
+      "details": "Twenty-three years before the novel opens, Jacob snapped his thumb-notched infantry short sword six inches above the guard holding their burning stair while Helena bolted the inner door and sang Jack's small, shoutable name off-key as the roof came down. Their hidden letters, flour-dusted baking cord, blue ribbon, and broken hilt become Jack's truest armor against every throne and ledger.",
       "revealChapter": 16,
       "spoilerLevel": "open"
     },
@@ -285,8 +305,8 @@
       "factions": [
         "Dragons"
       ],
-      "description": "The primordial golden dragon of Zerrikanian myth who centuries ago forged the original eastern containment against Vharakthul and scorched the borderlands into the Korath Desert.",
-      "details": "Ancient founder of the watch whose distant mantle passed down to Villentretenmerth.",
+      "description": "The primordial golden dragon of Zerrikanian legend who forged the first eastern containment against Vharakthul centuries ago and scorched the borderlands into the Korath Desert.",
+      "details": "Revered in Faithel stone carvings not as a god demanding kneelers, but as the first warden who proved even ancient fire had limits. His watch over the eastern channels passed down the draconic bloodline to Villentretenmerth.",
       "revealChapter": 16,
       "spoilerLevel": "open"
     },
@@ -298,8 +318,8 @@
       "factions": [
         "Dragons"
       ],
-      "description": "The living shapeshifting golden dragon who inherited Zerrikanterment's watch over the eastern seal.",
-      "details": "Twenty-three years ago during the raid on Jacob and Helena's border house, Villentretenmerth compressed the fracturing anchor-capacity into infant Jack, spending nearly all his strength and retreating into gravely weakened eastern exile.",
+      "description": "The living shapeshifting golden dragon who inherited Zerrikanterment's watch over the eastern seal and walked among humans as Borch Three Jackdaws.",
+      "details": "Known to his daughter Saesenthessis for brutal honesty rather than soft comfort. Twenty-three years ago during the raid on Jacob and Helena's ruined border house, Villentretenmerth poured the fracturing Last Cinder into infant Jack to keep the western continent from burning, crawling hollowed into the eastern peaks too weak to bear his wings for seven winters.",
       "revealChapter": 16,
       "spoilerLevel": "open"
     },
@@ -311,8 +331,8 @@
       "factions": [
         "School of the Wolf"
       ],
-      "description": "The departed master of the Wolf School who pulled nameless infant Jack from a ruin north of the Pontar and raised him in secrecy.",
-      "details": "Vesemir rotated young Jack three days' ride south-east to a remote, half-ruined Wolf School winter hermitage beyond the Blue Mountains pass whenever sorceresses or Ciri stayed at Kaer Morhen, delivering fierce paternal love disguised as chores, onion broth, and oiled leather.",
+      "description": "The departed elder master of the Wolf School who pulled nameless infant Jack out of a northern ruin and raised him in hidden toughness.",
+      "details": "When the barbed star threatened to burn young Jack's nerves out at twelve, Vesemir strapped him into the cellar trial-chair and braced his body using salvaged Kaer Morhen mutagens. Whenever Ciri or sorceresses visited the keep, Vesemir rotated Jack three days south-east to a ruined Blue Mountains winter hermitage, leaving behind fierce paternal care disguised as onion broth, extra rye bread, oiled stirrups, and winter boot advice.",
       "revealChapter": 1,
       "spoilerLevel": "open"
     },
@@ -324,8 +344,8 @@
       "factions": [
         "Corvo Bianco"
       ],
-      "description": "The fiercely practical housekeeper of Geralt and Triss's Toussaint vineyard who chalks 'Guest: Jack' onto the pantry slate.",
-      "details": "Armed with warm bread, blunt scolding, a pearwood warning whistle, and an unbudging pantry slate, Malva embodies the stubborn domestic decency at the heart of the novel.",
+      "description": "The fiercely practical housekeeper of Geralt and Triss's Toussaint vineyard who chalks 'Guest: Jack' onto the kitchen pantry slate and refuses to wipe it off.",
+      "details": "Malva represents the stubborn domestic decency the novel fights to protect. Knowing Black Ink's examiners will tally every warm loaf under her roof beside Jack's name, she leaves the slate standing, arms the young stable groom Peire with her brother's cracked pearwood warning whistle, and sends Jack north with a canvas sack of honest provisions.",
       "revealChapter": 6,
       "spoilerLevel": "open"
     },
@@ -338,8 +358,8 @@
         "The Faithel",
         "Zerrikania"
       ],
-      "description": "A sharp-tongued Zerrikanian elder who treats clogged cistern drains and apocalyptic threats with identical flinty pragmatism.",
-      "details": "Mother Varda measures travelers by small ordinary memories rather than grand titles and keeps the Sanctuary running through war and recovery alike.",
+      "description": "A sharp-tongued Zerrikanian elder of the Sanctuary's Maintenance bench who treats clogged water screens and ancient draconic breaches with identical flinty pragmatism.",
+      "details": "Marks Jack on the shade-court roll as 'one mouth and one disputed entry' and insists on white-cord witness discipline over northern summary executions. During the siege she guards children like Adan and Iren behind the inner iron wicket and tends Jack with stubborn mountain discipline through the long months after the chamber shuts.",
       "revealChapter": 33,
       "spoilerLevel": "open"
     },
@@ -351,22 +371,35 @@
       "factions": [
         "Temerian Resistance / Blue Stripes"
       ],
-      "description": "Former commanders of the Temerian Special Forces (Blue Stripes). They assist Triss and Geralt by providing secure, unchecked roads and maps through Velen's borderlands.",
-      "details": "Roche acts with cold pragmatism, warning Geralt that Ciri's involvement with a hunted witcher creates dangerous leverage for Nilfgaard's intelligence apparatus. Ves assists by scouting Black Ink courier routes.",
+      "description": "Hard-bitten commanders of the Temerian Special Forces operating from lye-scrubbed borderland safe houses, trading salt, scouts, and cold truth against Nilfgaardian occupation.",
+      "details": "Roche warns Geralt bluntly that Ciri's closeness to a hunted witcher gives Vizima's intelligence apparatus lethal leverage, yet both commanders throw their scouts behind dismantling Cazren's Dravik fever-wain child ring. Ves reads bootprints in creek clay and drops fleeing couriers with clean crossbow bolts, and after Joren's murder both hunt Black Ink's last wet-work killers right onto the sleet-slick steps of the Vizima Lower Chancery.",
       "revealChapter": 25,
+      "spoilerLevel": "open"
+    },
+    {
+      "id": "joren",
+      "name": "Joren",
+      "title": "Veteran Blue Stripes Scout",
+      "type": "Character",
+      "factions": [
+        "Temerian Resistance / Blue Stripes"
+      ],
+      "description": "Vernon Roche's forty-something veteran scout with a twice-broken nose, twine-mended belt-loop, and worn boot-heel who guides Jack's company toward the eastern river crossing.",
+      "details": "Carries hard cheese and sour plums his twelve-year-old daughter in Vizima swears ward off marsh-ague, joking dryly that she already steals his spare belt knife to whittle wooden larks. Joren tells Jack any white-haired bastard who drags children out of drugged granaries drinks free at his fire, then dies fighting Cazren's zealots behind a burning ferry shed to keep Asha's canyon chart off the eastern road.",
+      "revealChapter": 29,
       "spoilerLevel": "open"
     },
     {
       "id": "cazren",
       "name": "Brother Cazren",
-      "title": "Saint with ledgers",
+      "title": "Saint with Ledgers",
       "type": "Character",
       "factions": [
         "Eternal Fire",
         "Obsidian Crown"
       ],
-      "description": "A preacher whose charity and doctrine become a vehicle for cultic hunger.",
-      "details": "Cazren is dangerous because he understands mercy as administration. He can feed people, comfort them, and still teach them the sentence that opens the wrong door.",
+      "description": "A soft-handed parish preacher wearing scarred, iron-heeled soldier's boots whose soup-kettle charity masks a predatory cult devoted to the Obsidian Crown.",
+      "details": "Cazren works borderland misery in slow harvest meter, tying red wool around warm rye loaves while feeding desperate war widows and former witch hunters the doctrine of Vharakthul. Breaking leash from Sorel Veyrane's cautious clerks, he marches armed poppy-ash zealots and singing-rods onto Elskerdeg Pass, fighting Jack in a brutal close-quarters duel before the dragon he worshiped drinks his borrowed youth dry.",
       "revealChapter": 27,
       "spoilerLevel": "open"
     },
@@ -378,8 +411,8 @@
       "factions": [
         "Independent"
       ],
-      "description": "A highly intellectual and articulate higher vampire who advises Jack and Geralt on the nature of raw appetite, restraint, and the moral horrors of physical containment.",
-      "details": "Regis acts as a philosophical guide, warning Jack about the high cost of seals that consume blood, helping construct a diagnosis of the hunger that resides within Jack's sealed lineage.",
+      "description": "A courtly, four-hundred-year-old barber-surgeon and Higher Vampire who rides into rain-soaked Marna's Bend carrying a ruined whalebone umbrella and sharp moral clarity.",
+      "details": "Regis names the deepest corner of Jack's mind (that he trusts loss more than comfort and mistakes self-destruction for love) and hands him a three-breath phial of crushed valerian, angelica, and river mint to anchor his own will. Beneath his gentle scholar's manners sleeps a terrifying predator who tears through Captain Varek's dimeritium kill-team in black mist at Elskerdeg Pass to keep Jack alive.",
       "revealChapter": 28,
       "spoilerLevel": "open"
     },
@@ -391,21 +424,21 @@
       "factions": [
         "Skellige"
       ],
-      "description": "The ruler of Skellige, practical enough to recognize danger without surrendering her people's judgment to foreign courts.",
-      "details": "Cerys enters as a distant but important authority whose druidic correspondence helps widen the crisis beyond the northern roads.",
+      "description": "The pragmatic Queen of Skellige whose salt-stained dispatches prove the eastern crisis is already echoing far beyond mainland politics.",
+      "details": "Communicates through Kovir herring factors rather than compromised imperial posts, refusing to surrender island judgment to Nilfgaardian clerks and putting two unnamed Skellige hulls on standby to keep the company's retreat options open.",
       "revealChapter": 30,
       "spoilerLevel": "open"
     },
     {
       "id": "ermion",
       "name": "Ermion",
-      "title": "Skellige druid",
+      "title": "Skellige Hierophant Druid",
       "type": "Character",
       "factions": [
         "Skellige Druids"
       ],
-      "description": "A senior druid whose reports and warnings connect Skellige's weather, monsters, and old magic to Jack's eastern crisis.",
-      "details": "Ermion's role is connective rather than showy: he helps prove the world is reacting to the seal before the characters can afford to call it prophecy.",
+      "description": "Senior Skellige druid whose stark field notes link bizarre island omens directly to the weakening Zerrikanian anchors.",
+      "details": "Records three ordinary women across Arinbjorn and Blandare waking with mountain salt in their mouths and the same eastern cadence on their lips, proving Vharakthul's hunger is bending weather and minds across the sea before the company ever crosses Korath.",
       "revealChapter": 30,
       "spoilerLevel": "open"
     },
@@ -417,22 +450,22 @@
       "factions": [
         "Dragons"
       ],
-      "description": "Shapeshifting golden-green dragon and biological daughter of Villentretenmerth, carrying the moral weight of her father's desperate rite twenty-three years ago.",
-      "details": "Saesenthessis refuses tyranny in any shape and stands witness over Jack's eastern reckoning without pretending ancient fire can erase human loss.",
+      "description": "Shapeshifting golden-green dragon and biological daughter of Villentretenmerth, carrying the unresolved moral weight of her father's desperate rite twenty-three years ago.",
+      "details": "Tests whether Jack chooses honest steel over crimson domination at the ruined tannery, stands silently outside Jacob and Helena's doorway out of respect for human grief, and holds the shattered parapet of Elskerdeg Pass in golden dragon fire against Vharakthul at permanent cost to her left wing-shoulder.",
       "revealChapter": 19,
       "spoilerLevel": "open"
     },
     {
       "id": "tala",
-      "name": "Tala",
-      "title": "Faithel-aligned defender",
+      "name": "Warden Tala",
+      "title": "Zerrikanian Ledge-Fighter",
       "type": "Character",
       "factions": [
         "The Faithel",
         "Zerrikania"
       ],
-      "description": "A dry, formidable Zerrikanian defender whose practicality cuts through northern sentiment.",
-      "details": "Tala gives the eastern chapters a living local voice. She treats Jack's crisis as duty, boundary, and consequence rather than romantic destiny.",
+      "description": "A sun-darkened, cheek-scarred Zerrikanian spear-warden wearing red witness thread wound twice round two left fingers, whose dry soldier's candor slices straight through northern sentiment.",
+      "details": "Tests Jack's stiff shin and left grip in the Elskerdeg spar, saves him from a wrist-rig handler during the postern raid, and holds a six-foot blood-slick stair shoulder-to-shoulder with Geralt against hollowed draconids. After the siege, she steps forward to lead Third Maintenance alongside Mother Varda.",
       "revealChapter": 33,
       "spoilerLevel": "open"
     },
@@ -445,21 +478,22 @@
         "Elskerdeg Pass",
         "Zerrikania"
       ],
-      "description": "A sun-leathered Korath pass-keeper and caravan trader who counts everything in water-shares, shade, and honest debts.",
-      "details": "Nadir refuses northern grandeur and guides the company across the Frying Pan with dry merchant pragmatism.",
+      "description": "A sun-leathered Korath caravan keeper and trader who measures every promise in water-shares, ridge shade, and honest ledgers.",
+      "details": "Unimpressed by northern crowns or sorcerers, Nadir guides Jack's company across the Frying Pan with dry merchant nerve while fighting to keep his young nephew Tariq out of forged border water-tithe writs.",
       "revealChapter": 32,
       "spoilerLevel": "open"
     },
     {
       "id": "sera",
-      "name": "Sera",
-      "title": "Faithel elder and keeper",
+      "name": "Sera of Third Maintenance",
+      "title": "Faithel Elder and Channel Keeper",
       "type": "Character",
       "factions": [
-        "The Faithel"
+        "The Faithel",
+        "Zerrikania"
       ],
-      "description": "A keeper of Faithel rites and sanctuary law.",
-      "details": "Sera's authority turns old memory into procedure. She is one of the figures who makes Zerrikania feel governed by inherited cost rather than vague mysticism.",
+      "description": "A gnarled, flint-eyed Zerrikanian keeper of Third Maintenance who governs cistern drains, salt screens, and Faithel repair law with an iron-shod staff.",
+      "details": "Sera turns ancient dread into daily labor, teaching Jack that cedar timbers are meant to bow to buy three heartbeats and that Maintenance does not fight to look heroic in northern ballads, they hold the drain shut until the children clear the stair.",
       "revealChapter": 34,
       "spoilerLevel": "open"
     }
@@ -469,17 +503,35 @@
       "id": "velen",
       "name": "Velen & White Orchard",
       "type": "Region",
-      "description": "A war-torn, swampy border province in the North, filled with displaced monsters, ruined hill-forts, and poor villages that refuse to name themselves.",
-      "details": "Velen is where Jack's journey begins in Part I. Its muddy roads, whitewashed posts, and the ruined fort at the Broken Crown hold the first material signs of the Black Ink's surveillance network.",
+      "description": "A rain-drenched, war-picked northern border province scarred by the Third Northern War, where necrophages follow refugee ruts and parish boxes hold more worthless Temerian orens than honest silver.",
+      "details": "Part I opens in Velen's peat bogs, drowned mills, and suspicious hamlets where Cat School rumors cling to a red-eyed wolf. Beneath its mud and whitewashed toll posts sit the first material threads of Black Ink's northern surveillance net: clove-dressed hides, bought rebec singers, and amended bounty notices.",
       "revealChapter": 1,
+      "spoilerLevel": "open"
+    },
+    {
+      "id": "willenford_broken_crown",
+      "name": "Willenford & Broken Crown",
+      "type": "Region",
+      "description": "Two Velen sites that shatter Jack's four quiet years on the Path: a sinking creek watermill in Willenford and a three-towered ruined hill-fort overlooking the willow flats.",
+      "details": "At Willenford's watermill, Jack's first crimson surge tears through wet timber during a burrower hunt, marking him for Chancery trackers. Days later beneath Broken Crown's eleven heated iron plates, Jack turns back underground to save twelve-year-old Nessa, branding five branching red lines across his left palm and leaving his outer left fingers permanently cold-numb.",
+      "revealChapter": 1,
+      "spoilerLevel": "open"
+    },
+    {
+      "id": "devenford",
+      "name": "Devenford",
+      "type": "Region",
+      "description": "A wet Velen market town of cooper yards, tallow-lit taprooms, and parish clerks where ordinary decency first collides head-on with Nilfgaardian paperwork.",
+      "details": "Home to healer Mara Veyr's clinic above the cooper's stave-yard and junior copyist Rian Wedeck's loose-floorboard cache of unedited war-widow rolls. Black Ink's swift administrative purge of Devenford teaches Jack that Sorel Veyrane does not need soldiers to ruin everyone who shelters him.",
+      "revealChapter": 2,
       "spoilerLevel": "open"
     },
     {
       "id": "toussaint",
       "name": "Toussaint (Corvo Bianco)",
       "type": "Region",
-      "description": "A southern duchy under Nilfgaardian vassalage, famous for its wines, fairytale chivalry, and complete isolation from the war's scars. Geralt lives here at the Corvo Bianco vineyard.",
-      "details": "Corvo Bianco acts as a peaceful sanctuary in Part II. Its quiet cellars and sun-drenched vineyards are where Jack, Geralt, Triss, and Yennefer gather to analyze the initial clues of Sorel's tracking net.",
+      "description": "A sun-drenched Nilfgaardian vassal duchy of terraced vines, terracotta roofs, silk-clad knights, and bright ducal crowns untouched by northern mud, home to Geralt and Triss's estate at Corvo Bianco.",
+      "details": "In Part II, Corvo Bianco offers Jack his first painful taste of ordinary warmth: Malva's pantry slate reading 'Guest: Jack', roasted garlic at dusk, and an ashwood vineyard spar with Geralt. Even here, field-binders hammer clove pegs into the culvert below The Copper Press and bait a drugged bruxa into Clos Verdel's press house, forcing Jack north to draw the hounds off Geralt's gate.",
       "revealChapter": 6,
       "spoilerLevel": "open"
     },
@@ -487,8 +539,8 @@
       "id": "novigrad",
       "name": "Novigrad",
       "type": "Region",
-      "description": "A massive, crowded port city governed by the Church of the Eternal Fire. It is a place of dockside commerce, criminal cabals, and intense witch-hunts.",
-      "details": "Novigrad is where Jack and Zoltan trace the financial trail of Black Ink. Its crowded tenements and sermon houses hide Sorel's clerks and the refugee Asha.",
+      "description": "A sprawling, fog-bound Free City port on the Pontar delta marked by cooled Eternal Fire pyres, double war-tolls on nonhumans, roaring dockside guilds, and Dandelion's cabaret, The Chameleon.",
+      "details": "Part III's urban battlefield. Between Pavo Lutt's smashed printing cellar, St. Luthar's Square's rigged chestnut-barrow trap, and the back-parlor rumor room of The Chameleon, Jack, Geralt, Zoltan, Dandelion, Priscilla, Triss, and Yennefer fight Black Ink's paper-and-ballad war before Asha arrives out of the rain with the truth of Jack's birth.",
       "revealChapter": 9,
       "spoilerLevel": "open"
     },
@@ -496,26 +548,53 @@
       "id": "kaer_morhen",
       "name": "Kaer Morhen",
       "type": "Region",
-      "description": "The ancient, crumbling stone keep of the School of the Wolf, hidden deep in the Blue Mountains. It is largely abandoned after Vesemir's death.",
-      "details": "Kaer Morhen serves as the backdrop for Part III. Its cold laboratories and hidden caches contain Vesemir's journals on Jack's Trials, proving that his over-mutations were part of an emergency containment project.",
+      "description": "The crumbling stone fortress of the School of the Wolf tucked behind freezing Blue Mountains switchbacks, largely silent since Vesemir's death.",
+      "details": "In Part III, Jack returns to the exact cellar where Vesemir strapped him into the bolted trial-chair at twelve for salvaged mutagens. Fighting off Black Ink's hooded raiders and Hound 17 alongside Geralt, Eskel, Lambert, and Keira Metz uncovers Vesemir's winter journals and confirms Jack's hidden winter hermitage years.",
       "revealChapter": 12,
+      "spoilerLevel": "open"
+    },
+    {
+      "id": "faithel_hearth",
+      "name": "The Ruined Faithel Border House",
+      "type": "Region",
+      "description": "A roofless granite shell under wet birch ridges on the old eastern border road, once a quiet Faithel way-house where names and children were passed clear of warrants.",
+      "details": "Here twenty-three years ago, Jacob var Moorlen broke his short sword on the stair, Helena Morningstar bolted the burning door, Asha took hot iron across her jaw crawling through the flue with infant Jack, and Villentretenmerth compressed the Last Cinder into a cradle. In Part IV, Jack uncovers his parents' bricked-up letters and fights a bloody ambush across their doorway to shield one-armed Geralt.",
+      "revealChapter": 24,
+      "spoilerLevel": "open"
+    },
+    {
+      "id": "vengerberg",
+      "name": "Vengerberg",
+      "type": "Region",
+      "description": "War-scarred capital of Aedirn smelling of coal smoke, hide-lime, and scorched siege timber, where scrubbed Scoia'tael graffiti lines bridge piers and merchants bite every black-sun floren twice.",
+      "details": "Beneath Vengerberg's lower tanneries sits Black Ink's Eastern Circuit Vault, where Sorel Veyrane's clerks cataloged Helena's baking cord and Jack's existence as numbered lots. Breaking the cellar with Ves and Zoltan reveals the Chancery's rejected 'Living Chamber' design and triggers Sorel's grim private reckoning above the customs square.",
+      "revealChapter": 25,
+      "spoilerLevel": "open"
+    },
+    {
+      "id": "temerian_borderlands",
+      "name": "Dravik & Marna's Bend",
+      "type": "Region",
+      "description": "Lye-scrubbed Temerian partisan country of wet birch ridges, ruined lily-carved counting houses, painted-saint granaries, and fog-drowned river crossings.",
+      "details": "In Part V, Jack's company works beside Vernon Roche and Ves to smash Brother Cazren's Dravik fever-wain child ring, meets Emiel Regis beside the idle fuller's-mill ferry at Marna's Bend, receives Emhyr's warning inside Ilyra's yellow pear, and loses veteran scout Joren in mud and pitch-fire at the eastern river crossing.",
+      "revealChapter": 26,
       "spoilerLevel": "open"
     },
     {
       "id": "skellige",
       "name": "Skellige",
       "type": "Region",
-      "description": "The island realm ruled by Cerys, connected to the crisis through weather, druidic packets, and old monster signs.",
-      "details": "Skellige proves the eastern threat is not a private family matter. Druidic warnings widen the scale before the road turns fully toward Zerrikania.",
+      "description": "The storm-lashed island kingdom ruled by Queen Cerys an Craite, linked to the eastern crisis through druidic packets, salt omens, and unnamed longships.",
+      "details": "Ermion's reports from Arinbjorn and Blandare confirm that Vharakthul's awakening is already unsettling minds and weather far west across the sea, proving the crisis cannot be buried as a private family debt.",
       "revealChapter": 30,
       "spoilerLevel": "open"
     },
     {
       "id": "zerrikania",
-      "name": "Zerrikania",
+      "name": "Zerrikania & The Korath Frying Pan",
       "type": "Region",
-      "description": "A mythical, dry eastern land located across the mountains. It is characterized by intense heat, gold worship, dragon reverence, and ancient alchemical structures.",
-      "details": "Zerrikania serves as the setting for the final arc (Part VI). Its barren deserts (The Frying Pan), Elskerdeg Pass, and star-canyons are where Jack must travel to replace his failing seals at the Sanctuary of the Faithel.",
+      "description": "A sun-baked, fiercely independent eastern realm beyond the Korath Desert, defined by bronze-scaled warrior-women, dragon reverence, saffron-loud trade yards, and relentless water discipline.",
+      "details": "Setting of Part VI. Crossing the blistering Frying Pan and Beggar's Bowl with Nadir el-Kharim strips away northern assumptions about crowns, weather, and honor, showing a bright, severe civilization built on shared maintenance rather than feudal bloodlines.",
       "revealChapter": 32,
       "spoilerLevel": "open"
     },
@@ -523,8 +602,8 @@
       "id": "elskerdeg_pass",
       "name": "Elskerdeg Pass",
       "type": "Region",
-      "description": "The harsh Zerrikanian threshold where northern assumptions begin to fail.",
-      "details": "Elskerdeg Pass tests whether Jack's company can enter the eastern crisis as guests, liabilities, or invaders. Its gates make hospitality a moral and tactical question.",
+      "description": "A lime-washed sandstone fortress-pass and terraced cistern threshold guarding the dry mountain road into Zerrikania's inner anchors.",
+      "details": "Governed by four benches (Maintenance, Passage, Trade, and Purge) who agree only when a cistern cracks. Elskerdeg Pass turns hospitality into a tactical trial and later becomes the blood-soaked siege wall where witchers, sorceresses, Faithel spearmen, a Higher Vampire, and a golden dragon hold back Cazren's zealots, Black Ink's dimeritium kill-team, and Vharakthul.",
       "revealChapter": 33,
       "spoilerLevel": "open"
     },
@@ -532,8 +611,8 @@
       "id": "sanctuary_faithel",
       "name": "Sanctuary of the Faithel",
       "type": "Region",
-      "description": "The hidden sanctuary where Faithel memory, rites, and anchor systems converge.",
-      "details": "The sanctuary is not a safe temple; it is a living archive of old decisions. It reveals how Jack's bloodline became a lock and why repair can become another kind of harm.",
+      "description": "The subterranean limestone vault and five-channel cistern complex beneath Elskerdeg where Faithel memory, salt maintenance, and the ancient seal meet.",
+      "details": "Built around a blackened hearth arch worn smooth by centuries of palms and a gold-veined stone table ringed with nine salt bowls. Rather than a mystical shrine, it is a working engine of inherited cost that shows Jack the night of his birth and houses the dark basalt hollow of the Living Chamber.",
       "revealChapter": 34,
       "spoilerLevel": "open"
     },
@@ -541,8 +620,8 @@
       "id": "canyon_stars",
       "name": "Canyon of Stars",
       "type": "Region",
-      "description": "A Zerrikanian ritual landscape where failed solutions become visible.",
-      "details": "The canyon strips away easy answers. It tests magic, Elder Blood, draconic recognition, and human willingness before the final containment choice becomes unavoidable.",
+      "description": "A fractured, wind-scoured red-rock gorge above the Sanctuary where ancient outer containment anchors split beneath sand drakes and singing-rods.",
+      "details": "Here the company learns the bitter limit of magic, Elder Blood, and silver alone: the outer anchors answer Ciri's blood while ignoring Jack's, Cazren's rim ambush splits the cliffs, and only salt-packed caltrops, lamp oil, and draconic speech keep the canyon from swallowing them whole.",
       "revealChapter": 35,
       "spoilerLevel": "open"
     },
@@ -550,9 +629,18 @@
       "id": "obsidian_crown",
       "name": "The Obsidian Crown",
       "type": "Region",
-      "description": "The crisis field surrounding Vharakthul's return: part entity, part doctrine, part corrupted hierarchy.",
-      "details": "The Crown is not only a monster's name. It is the shape domination takes when law, cult, and draconic hunger all learn the same grammar.",
+      "description": "The metaphysical and physical crisis field radiating from Vharakthul: part ancient black dragon, part corrupted throne hall, part doctrine of erasure.",
+      "details": "Manifests in the Living Chamber as a shifting cathedral of black glass pillars and windowless Chancery offices where quills scratch in unison. Defeating it requires rejecting both crimson rage and imperial grandeur in favor of one small, ordinary, smoky kitchen built from honest memory.",
       "revealChapter": 38,
+      "spoilerLevel": "open"
+    },
+    {
+      "id": "vizima_chancery",
+      "name": "Vizima Lower Chancery",
+      "type": "Region",
+      "description": "Nilfgaard's gray-stone seat of northern administration and judicial inquiry, where wet service alleys hide wet-work blades and walnut benches turn law into a weapon.",
+      "details": "Site of the final political reckoning during Jack's long stone sleep. After Vernon Roche and Ves cut down Sorel Veyrane's last assassins in winter sleet outside the service door, Ciri, Ilyra Sarn, and Rian Wedeck dismantle Black Ink in open hearing using Veyrane's own Section Nine forfeiture ordinance.",
+      "revealChapter": 41,
       "spoilerLevel": "open"
     }
   ]

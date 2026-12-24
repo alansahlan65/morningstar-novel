@@ -43,6 +43,7 @@ const portraitFileByEntryId: Record<string, readonly { file: string; label?: str
   keira: [{ file: 'keira_metz.webp' }],
   lambert: [{ file: 'lambert.webp' }],
   eskel: [{ file: 'eskel.webp' }],
+  merrow: [{ file: 'clerk_merrow.webp' }],
   asha: [{ file: 'asha_of_the_faithel.webp' }],
   vharakthul: [{ file: 'vharakthul.webp' }],
   ciri_imperial_circle: [{ file: 'ciri_imperial_circle.webp' }],
@@ -52,10 +53,15 @@ const portraitFileByEntryId: Record<string, readonly { file: string; label?: str
     { file: 'helena_morningstar.webp', label: 'Helena Morningstar' }
   ],
   zerrikanterment: [{ file: 'zerrikanterment.webp' }],
+  villentretenmerth: [{ file: 'villentretenmerth.webp' }],
+  vesemir: [{ file: 'vesemir.webp' }],
+  malva: [{ file: 'malva.webp' }],
+  mother_varda: [{ file: 'mother_varda.webp' }],
   roche_ves: [
     { file: 'vernon_roche.webp', label: 'Vernon Roche' },
     { file: 'ves.webp', label: 'Ves' }
   ],
+  joren: [{ file: 'joren.webp' }],
   cazren: [{ file: 'brother_cazren.webp' }],
   regis: [{ file: 'regis.webp' }],
   cerys: [{ file: 'cerys_an_craite.webp' }],
