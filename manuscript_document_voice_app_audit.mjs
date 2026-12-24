@@ -132,7 +132,7 @@ const v7PolishedResult = auditVariant({
   metadataPath: "src/data/document-voice-v7-polished.json",
   italicsPath: "src/data/inline-italics-v7-polished.json",
   expectedChapters: 42,
-  expectedFull: 92,
+  expectedFull: 93,
   sampleAssertions: [
     ["Notice of Bounty: Forty silver crowns upon proof of slaughter", "Part I bounty notice"],
     ["THE LIVING CHAMBER.", "Part V LIVING CHAMBER extract"],

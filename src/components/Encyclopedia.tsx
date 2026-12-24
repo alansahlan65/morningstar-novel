@@ -21,49 +21,49 @@ interface PortraitAsset {
   load: () => Promise<string>;
 }
 
-const portraitModules = import.meta.glob('../../Novel Cast Portrait/*.png', {
+const portraitModules = import.meta.glob('../../Novel Cast Portrait/*.webp', {
   query: '?url',
   import: 'default'
 }) as Record<string, (() => Promise<string>) | undefined>;
 
 const portraitFileByEntryId: Record<string, readonly { file: string; label?: string }[]> = {
-  jack: [{ file: 'jack_morningstar.png' }],
-  buck: [{ file: 'buck.png' }],
-  mara: [{ file: 'mara_veyr.png' }],
-  geralt: [{ file: 'geralt_of_rivia.png' }],
-  sorel: [{ file: 'sorel_veyrane.png' }],
-  rian: [{ file: 'rian.png' }],
-  ciri: [{ file: 'ciri.png' }],
-  triss: [{ file: 'triss_merigold.png' }],
-  ilyra: [{ file: 'ilyra_sarn.png' }],
-  yennefer: [{ file: 'yennefer_of_vengerberg.png' }],
-  zoltan: [{ file: 'zoltan_chivay.png' }],
-  dandelion: [{ file: 'dandelion.png' }],
-  priscilla: [{ file: 'priscilla.png' }],
-  keira: [{ file: 'keira_metz.png' }],
-  lambert: [{ file: 'lambert.png' }],
-  eskel: [{ file: 'eskel.png' }],
-  asha: [{ file: 'asha_of_the_faithel.png' }],
-  vharakthul: [{ file: 'vharakthul.png' }],
-  ciri_imperial_circle: [{ file: 'ciri_imperial_circle.png' }],
-  emhyr: [{ file: 'emhyr_var_emreis.png' }],
+  jack: [{ file: 'jack_morningstar.webp' }],
+  buck: [{ file: 'buck.webp' }],
+  mara: [{ file: 'mara_veyr.webp' }],
+  geralt: [{ file: 'geralt_of_rivia.webp' }],
+  sorel: [{ file: 'sorel_veyrane.webp' }],
+  rian: [{ file: 'rian.webp' }],
+  ciri: [{ file: 'ciri.webp' }],
+  triss: [{ file: 'triss_merigold.webp' }],
+  ilyra: [{ file: 'ilyra_sarn.webp' }],
+  yennefer: [{ file: 'yennefer_of_vengerberg.webp' }],
+  zoltan: [{ file: 'zoltan_chivay.webp' }],
+  dandelion: [{ file: 'dandelion.webp' }],
+  priscilla: [{ file: 'priscilla.webp' }],
+  keira: [{ file: 'keira_metz.webp' }],
+  lambert: [{ file: 'lambert.webp' }],
+  eskel: [{ file: 'eskel.webp' }],
+  asha: [{ file: 'asha_of_the_faithel.webp' }],
+  vharakthul: [{ file: 'vharakthul.webp' }],
+  ciri_imperial_circle: [{ file: 'ciri_imperial_circle.webp' }],
+  emhyr: [{ file: 'emhyr_var_emreis.webp' }],
   jacob_helena: [
-    { file: 'jacob_morningstar.png', label: 'Jacob var Moorlen' },
-    { file: 'helena_morningstar.png', label: 'Helena Morningstar' }
+    { file: 'jacob_morningstar.webp', label: 'Jacob var Moorlen' },
+    { file: 'helena_morningstar.webp', label: 'Helena Morningstar' }
   ],
-  zerrikanterment: [{ file: 'zerrikanterment.png' }],
+  zerrikanterment: [{ file: 'zerrikanterment.webp' }],
   roche_ves: [
-    { file: 'vernon_roche.png', label: 'Vernon Roche' },
-    { file: 'ves.png', label: 'Ves' }
+    { file: 'vernon_roche.webp', label: 'Vernon Roche' },
+    { file: 'ves.webp', label: 'Ves' }
   ],
-  cazren: [{ file: 'brother_cazren.png' }],
-  regis: [{ file: 'regis.png' }],
-  cerys: [{ file: 'cerys_an_craite.png' }],
-  ermion: [{ file: 'ermion.png' }],
-  saesenthessis: [{ file: 'saesenthessis.png' }],
-  tala: [{ file: 'tala.png' }],
-  nadir: [{ file: 'nadir.png' }],
-  sera: [{ file: 'sera.png' }]
+  cazren: [{ file: 'brother_cazren.webp' }],
+  regis: [{ file: 'regis.webp' }],
+  cerys: [{ file: 'cerys_an_craite.webp' }],
+  ermion: [{ file: 'ermion.webp' }],
+  saesenthessis: [{ file: 'saesenthessis.webp' }],
+  tala: [{ file: 'tala.webp' }],
+  nadir: [{ file: 'nadir.webp' }],
+  sera: [{ file: 'sera.webp' }]
 };
 
 const getPortraitAssets = (entry: Entry): PortraitAsset[] => {
